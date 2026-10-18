@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}InternHub: Internships{% endblock %}
+{% block body_class %}board-a{% endblock %}
+{% block content %}
+<h1>InternHub</h1>
+<p class="count">{{ jobs|length }} internships listed</p>
+<section id="job-list" class="cards">
+  {% for job in jobs %}
+  <article class="job-card" data-job-id="{{ job.id }}">
+    <h2 class="job-title"><a href="{{ detail_path(job) }}">{{ job.title }}</a></h2>
+    <p class="company">{{ job.company }}</p>
+    <ul class="meta">
+      <li class="location">{{ job.location }}</li>
+      <li class="mode">{{ job.work_mode }}</li>
+      <li class="stipend" data-amount="{{ job.stipend_monthly }}">₹{{ job.stipend_monthly }}/month</li>
+      <li class="duration">{{ job.duration_months }} months</li>
+      <li class="deadline" data-date="{{ job.apply_by }}">Apply by {{ job.apply_by }}</li>
+    </ul>
+    <p class="skills">Skills: {{ job.skills|join(", ") }}</p>
+    {% if is_closed(job) %}<p class="status closed">Closed</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} at {{ job.company }} | {{ board.name }}{% endblock %}
+{% block head %}<script type="application/ld+json">{{ jsonld|safe }}</script>{% endblock %}
+{% block body_class %}board-{{ board.key }}{% endblock %}
+{% block content %}
+<article id="job" data-job-id="{{ job.id }}" data-board="{{ board.key }}">
+  <p class="crumb"><a href="{{ board.path }}">{{ board.name }}</a> / {{ job.id|upper }}</p>
+  <h1 class="job-title">{{ job.title }}</h1>
+  <p class="company">{{ job.company }}</p>
+  <dl class="facts">
+    <dt>Location</dt><dd class="location">{{ job.location }} ({{ job.work_mode }})</dd>
+    <dt>Stipend</dt><dd class="stipend" data-amount="{{ job.stipend_monthly }}">{{ job.stipend_monthly|inr }} per month</dd>
+    <dt>Duration</dt><dd class="duration">{{ job.duration_months }} months</dd>
+    <dt>Posted</dt><dd class="posted" data-date="{{ job.posted_on }}">{{ job.posted_on|pretty_date }}</dd>
+    <dt>Apply by</dt><dd class="deadline" data-date="{{ job.apply_by }}">{{ job.apply_by|pretty_date }}</dd>
+  </dl>
+  <h2>About the role</h2>
+  <p class="description">{{ job.description }}</p>
+  <h2>Required skills</h2>
+  <ul class="skills-required">{% for s in job.skills %}<li>{{ s }}</li>{% endfor %}</ul>
+  {% if job.nice_to_have %}
+  <h2>Nice to have</h2>
+  <ul class="skills-nice">{% for s in job.nice_to_have %}<li>{{ s }}</li>{% endfor %}</ul>
+  {% endif %}
+</article>
+
+<section id="apply">
+  <h2>Apply</h2>
+  {% if is_closed(job) %}
+  <p class="status closed">Applications closed on {{ job.apply_by|pretty_date }}.</p>
+  {% else %}
+  <form id="apply-form" method="post" action="{{ apply_url }}">
+    <label for="full_name">Full name *</label>
+    <input id="full_name" name="full_name" required>
+    <label for="email">Email *</label>
+    <input id="email" name="email" type="email" required>
+    <label for="phone">Phone</label>
+    <input id="phone" name="phone" type="tel">
+    <label for="cv_url">CV link *</label>
+    <input id="cv_url" name="cv_url" type="url" required>
+    <label for="cover_note">Cover note</label>
+    <textarea id="cover_note" name="cover_note" rows="6"></textarea>
+    {% for q in job.questions %}
+    <fieldset class="screening-question" data-question-id="{{ q.id }}">
+      <legend>Screening question</legend>
+      <label for="{{ q.id }}">{{ q.label }}{% if q.required %} *{% endif %}</label>
+      {% if q.type == "select" %}
+      <select id="{{ q.id }}" name="{{ q.id }}"{% if q.required %} required{% endif %}>
+        <option value="">Select…</option>
+        {% for o in q.options %}<option value="{{ o }}">{{ o }}</option>{% endfor %}
+      </select>
+      {% else %}
+      <input id="{{ q.id }}" name="{{ q.id }}"{% if q.required %} required{% endif %}>
+      {% endif %}
+    </fieldset>
+    {% endfor %}
+    {% if job.otp_required %}<p class="notice">After you submit, we will email you a one-time code to verify your application.</p>{% endif %}
+    <button type="submit">Submit application</button>
+  </form>
+  {% endif %}
+</section>
+{% endblock %}

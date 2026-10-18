@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Application received{% endblock %}
+{% block content %}
+<section id="confirmation" class="result ok" data-status="received"
+         data-receipt-id="{{ application.receipt_id }}" data-application-id="{{ application.application_id }}"
+         data-job-id="{{ job.id }}">
+  <h1>Application received</h1>
+  <p>Receipt ID: <strong id="receipt-id">{{ application.receipt_id }}</strong></p>
+  <dl>
+    <dt>Role</dt><dd>{{ job.title }}</dd>
+    <dt>Company</dt><dd>{{ job.company }}</dd>
+    <dt>Applicant</dt><dd>{{ application.full_name }} ({{ application.email }})</dd>
+    <dt>Received at</dt><dd>{{ application.received_at }}</dd>
+  </dl>
+  <p>A confirmation email has been sent to {{ application.email }}.</p>
+</section>
+{% endblock %}

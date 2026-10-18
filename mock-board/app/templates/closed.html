@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Posting closed{% endblock %}
+{% block content %}
+<section id="closed" class="result error" data-status="closed" data-job-id="{{ job.id }}">
+  <h1>This posting is closed</h1>
+  <p>{{ job.title }} at {{ job.company }} stopped accepting applications on {{ job.apply_by|pretty_date }}.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Application incomplete{% endblock %}
+{% block content %}
+<section id="form-errors" class="result error" data-status="rejected" data-job-id="{{ job.id }}">
+  <h1>Your application is incomplete</h1>
+  <p>Nothing was submitted. Please answer these and try again:</p>
+  <ul>
+    {% for m in missing %}<li class="missing-field" data-field="{{ m.field }}">{{ m.label }}</li>{% endfor %}
+  </ul>
+  <p><a href="{{ detail_path(job) }}">Back to the posting</a></p>
+</section>
+{% endblock %}

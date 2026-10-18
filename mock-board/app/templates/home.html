@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mock internship boards</h1>
+<p>Two independent job boards with different page layouts, used as the retrieval and submission target for the Internship Application Runner agent.</p>
+<ul class="board-links">
+  {% for key, b in boards.items() %}
+  <li><a href="{{ b.path }}">{{ b.name }}</a>: {{ counts[key] }} postings</li>
+  {% endfor %}
+</ul>
+<h2>Agent-facing endpoints</h2>
+<ul>
+  <li><code>GET /api/applications?email=…[&amp;job_id=…]</code>: application history</li>
+  <li><code>GET /api/receipts/{receipt_id}</code>: receipt lookup</li>
+  <li><code>GET /api/inbox?email=…</code>: confirmation emails (OTP codes hidden)</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Verify your email{% endblock %}
+{% block content %}
+<section id="verification" class="result pending" data-status="pending_verification"
+         data-application-id="{{ application.application_id }}" data-job-id="{{ job.id }}">
+  <h1>Verify your email</h1>
+  <p>We sent a 6-digit code to {{ application.email }}. Enter it to complete your application for {{ job.title }} at {{ job.company }}.</p>
+  {% if error %}<p class="error" id="otp-error">{{ error }}</p>{% endif %}
+  <form id="otp-form" method="post" action="/verify/{{ application.application_id }}">
+    <label for="otp">Verification code</label>
+    <input id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code">
+    <button type="submit">Verify</button>
+  </form>
+</section>
+{% endblock %}

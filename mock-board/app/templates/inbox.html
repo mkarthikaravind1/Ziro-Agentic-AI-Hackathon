@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Mailbox{% endblock %}
+{% block content %}
+<h1>Mailbox</h1>
+<p>A stand-in for the student's own email inbox.</p>
+<form method="get" class="inline">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" value="{{ email }}" required>
+  <button type="submit">Open</button>
+</form>
+{% for m in messages %}
+<article class="mail" data-message-id="{{ m.message_id }}">
+  <h2>{{ m.subject }}</h2>
+  <p class="when">{{ m.sent_at }}</p>
+  <p>{{ m.body }}</p>
+</article>
+{% else %}
+{% if email %}<p>No messages for {{ email }}.</p>{% endif %}
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}CampusCareers: Open roles{% endblock %}
+{% block body_class %}board-b{% endblock %}
+{% block content %}
+<h1>CampusCareers</h1>
+<div class="table-wrap">
+<table id="postings">
+  <thead>
+    <tr><th>Ref</th><th>Role</th><th>Organisation</th><th>City</th><th>Stipend</th><th>Tenure</th><th>Last date</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr class="posting" data-ref="{{ job.id }}">
+      <td class="ref">{{ job.id|upper }}</td>
+      <td class="role"><a href="{{ detail_path(job) }}">{{ job.title }}</a></td>
+      <td class="org">{{ job.company }}</td>
+      <td class="city">{{ job.location }} ({{ job.work_mode }})</td>
+      <td class="pay">{{ job.stipend_monthly|inr }} per month</td>
+      <td class="tenure">{{ job.duration_months }} mo</td>
+      <td class="last-date">{{ job.apply_by|pretty_date }}</td>
+      <td class="state">{% if is_closed(job) %}Closed{% else %}Open{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

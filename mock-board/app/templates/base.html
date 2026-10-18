@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mock Internship Boards{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <header class="site">
+    <a class="brand" href="/">Mock Boards</a>
+    <nav>
+      <a href="/board-a">InternHub (A)</a>
+      <a href="/board-b">CampusCareers (B)</a>
+      <a href="/applications">My applications</a>
+      <a href="/mail">Mailbox</a>
+    </nav>
+  </header>
+  <p class="banner">Synthetic demo data for the Ziro Agentic AI Hackathon 2026. These are not real postings.</p>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

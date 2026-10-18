@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}My applications{% endblock %}
+{% block content %}
+<h1>My applications</h1>
+<form method="get" class="inline">
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" value="{{ email }}" required>
+  <button type="submit">Show</button>
+</form>
+{% if email %}
+<div class="table-wrap">
+<table id="history">
+  <thead><tr><th>Submitted</th><th>Board</th><th>Job</th><th>Role</th><th>Status</th><th>Receipt</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr data-application-id="{{ r.application_id }}">
+      <td>{{ r.submitted_at }}</td><td>{{ boards[r.board].name }}</td><td>{{ r.job_id }}</td>
+      <td>{{ r.job_title }}, {{ r.company }}</td><td>{{ r.status }}</td><td>{{ r.receipt_id or "-" }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No applications for {{ email }}.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

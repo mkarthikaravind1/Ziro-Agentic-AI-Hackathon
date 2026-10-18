@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mock-board",
+      "runtimeExecutable": "mock-board/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "mock-board", "--port", "8001"],
+      "env": { "MOCK_BOARD_DB": "mock-board/mock_board.db", "SLOW_SUBMIT_SECONDS": "30" },
+      "port": 8001
+    },
+    {
+      "name": "backend",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "runner.main:app", "--app-dir", "backend", "--port", "8000"],
+      "env": { "RUNNER_DB": "backend/runner.db", "BOARD_BASE_URL": "http://localhost:8001" },
+      "port": 8000
+    }
+  ]
+}
