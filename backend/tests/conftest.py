@@ -22,6 +22,7 @@ def board(tmp_path, monkeypatch):
 @pytest.fixture(autouse=True)
 def no_real_llm(monkeypatch):
     monkeypatch.setenv("LLM_DISABLED", "1")
+    monkeypatch.setenv("VERIFY_DELAY_SECONDS", "0")
 
 
 @pytest.fixture()

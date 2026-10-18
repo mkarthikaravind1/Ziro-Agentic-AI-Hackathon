@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 load_dotenv()
 
-from . import approvals, db, executor, ingest, jobs, matcher, writer  # noqa: E402  (env read at call time)
+from . import approvals, db, executor, ingest, jobs, matcher, report, verifier, writer  # noqa: E402
 from . import profile as profiles  # noqa: E402
 from .config import get_settings  # noqa: E402
 from .errors import Conflict, Invalid, NotFound  # noqa: E402
@@ -228,3 +228,27 @@ def api_action(action_id: str):
 @app.post("/api/actions/{action_id}/reconcile")
 def api_reconcile(action_id: str, client: httpx.Client = Depends(get_board_client)):
     return executor.reconcile(action_id, client)
+
+
+# ---- Verification, report, trace ----
+
+@app.post("/api/actions/{action_id}/verify")
+def api_verify(action_id: str, client: httpx.Client = Depends(get_board_client)):
+    return verifier.verify(action_id, client)
+
+
+@app.post("/api/verify")
+def api_verify_all(body: MatchRequest, client: httpx.Client = Depends(get_board_client)):
+    return {"verifications": verifier.verify_pending(body.profile_id, client)}
+
+
+@app.get("/api/report")
+def api_report(profile_id: str):
+    return report.report(profile_id)
+
+
+@app.get("/api/trace/{job_id}")
+def api_trace(job_id: str, profile_id: str):
+    if jobs.get_job(job_id) is None:
+        raise NotFound(f"No job {job_id}")
+    return report.trace(profile_id, job_id)
