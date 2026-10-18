@@ -12,7 +12,7 @@
       "name": "backend",
       "runtimeExecutable": "backend/.venv/Scripts/python.exe",
       "runtimeArgs": ["-m", "uvicorn", "runner.main:app", "--app-dir", "backend", "--port", "8000"],
-      "env": { "RUNNER_DB": "backend/runner.db", "BOARD_BASE_URL": "http://localhost:8001" },
+      "env": { "RUNNER_DB": "backend/runner.db", "BOARD_BASE_URL": "http://127.0.0.1:8001" },
       "port": 8000
     }
   ]

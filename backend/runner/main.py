@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 load_dotenv()
 
-from . import db, ingest, jobs, matcher, writer  # noqa: E402  (settings read env at call time)
+from . import approvals, db, executor, ingest, jobs, matcher, writer  # noqa: E402  (env read at call time)
 from . import profile as profiles  # noqa: E402
 from .config import get_settings  # noqa: E402
 from .errors import Conflict, Invalid, NotFound  # noqa: E402
@@ -147,7 +147,10 @@ def api_questions(profile_id: str, status: str | None = None):
 
 @app.post("/api/questions/{question_id}/answer")
 def api_answer(question_id: str, body: Answer):
-    return matcher.answer_question(question_id, body.answer)
+    result = matcher.answer_question(question_id, body.answer)
+    if result["question_key"].startswith("form:"):
+        result["approvals"] = approvals.rebuild_blocked(result["profile_id"])
+    return result
 
 
 # ---- Cover notes ----
@@ -165,3 +168,63 @@ def api_draft(body: DraftRequest):
 @app.get("/api/drafts/{draft_id}")
 def api_get_draft(draft_id: str):
     return writer.get_draft(draft_id)
+
+
+# ---- Approval and execution ----
+
+class PrepareRequest(BaseModel):
+    profile_id: str
+    job_id: str
+
+
+class ApproveRequest(BaseModel):
+    payload_hash: str
+
+
+class EditRequest(BaseModel):
+    cover_note: str
+
+
+@app.post("/api/approvals")
+def api_prepare(body: PrepareRequest):
+    return approvals.prepare(body.profile_id, body.job_id)
+
+
+@app.get("/api/approvals")
+def api_approvals(profile_id: str, status: str | None = None):
+    return {"approvals": approvals.list_for(profile_id, status)}
+
+
+@app.get("/api/approvals/{approval_id}")
+def api_approval(approval_id: str):
+    return approvals.get(approval_id)
+
+
+@app.post("/api/approvals/{approval_id}/approve")
+def api_approve(approval_id: str, body: ApproveRequest):
+    return approvals.approve(approval_id, body.payload_hash)
+
+
+@app.post("/api/approvals/{approval_id}/edit")
+def api_edit(approval_id: str, body: EditRequest):
+    return approvals.edit(approval_id, body.cover_note)
+
+
+@app.post("/api/approvals/{approval_id}/reject")
+def api_reject(approval_id: str):
+    return approvals.reject(approval_id)
+
+
+@app.post("/api/approvals/{approval_id}/execute")
+def api_execute(approval_id: str, client: httpx.Client = Depends(get_board_client)):
+    return executor.execute(approval_id, client)
+
+
+@app.get("/api/actions/{action_id}")
+def api_action(action_id: str):
+    return executor.get_action(action_id)
+
+
+@app.post("/api/actions/{action_id}/reconcile")
+def api_reconcile(action_id: str, client: httpx.Client = Depends(get_board_client)):
+    return executor.reconcile(action_id, client)

@@ -131,24 +131,34 @@ CREATE TABLE IF NOT EXISTS approvals (
     profile_id      TEXT NOT NULL,
     profile_version INTEGER NOT NULL,
     job_id          TEXT NOT NULL REFERENCES jobs(job_id),
+    posting_id      TEXT NOT NULL REFERENCES postings(posting_id),
+    draft_id        TEXT REFERENCES drafts(draft_id),
     destination     TEXT NOT NULL,
+    method          TEXT NOT NULL,
     payload         TEXT NOT NULL,               -- JSON: exact form fields to be submitted
-    payload_hash    TEXT NOT NULL,               -- sha256 of destination + payload
+    payload_hash    TEXT NOT NULL,               -- sha256 of destination + method + payload
+    field_sources   TEXT NOT NULL,               -- JSON: where each submitted value came from
+    blocked_on      TEXT,                        -- JSON: open question ids
     status          TEXT NOT NULL CHECK (status IN ('pending', 'approved', 'rejected', 'expired', 'blocked')),
+    status_reason   TEXT,
     created_at      TEXT NOT NULL,
     decided_at      TEXT
 );
 
+-- One application per profile and job, ever: idempotency_key = "<profile_id>:<job_id>".
 CREATE TABLE IF NOT EXISTS actions (
     action_id            TEXT PRIMARY KEY,
     idempotency_key      TEXT NOT NULL UNIQUE,
+    profile_id           TEXT NOT NULL,
     approval_id          TEXT NOT NULL REFERENCES approvals(approval_id),
     job_id               TEXT NOT NULL REFERENCES jobs(job_id),
+    payload_hash         TEXT NOT NULL,
     state                TEXT NOT NULL CHECK (state IN
                          ('claimed', 'in_progress', 'unknown', 'submitted', 'failed', 'action_required')),
     attempts             INTEGER NOT NULL DEFAULT 0,
     board_application_id TEXT,
     last_error           TEXT,
+    detail               TEXT,                   -- JSON: observed responses and history checks
     created_at           TEXT NOT NULL,
     updated_at           TEXT NOT NULL
 );

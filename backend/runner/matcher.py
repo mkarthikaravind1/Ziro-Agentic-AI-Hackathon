@@ -10,7 +10,7 @@ from datetime import date
 
 from pydantic import BaseModel
 
-from . import db, jobs, llm
+from . import cap, db, jobs, llm
 from . import profile as profiles
 from .dedupe import norm_city
 from .errors import Conflict, Invalid, NotFound
@@ -241,19 +241,10 @@ def _decide(prof: dict, job: dict, run_id: str, use_llm: bool) -> dict:
             "title": job["fields"]["title"]["value"], "company": job["fields"]["company"]["value"]}
 
 
-def applications_this_week(profile_id: str) -> int:
-    with db.connect() as conn:
-        return conn.execute(
-            """SELECT COUNT(DISTINCT a.job_id) FROM actions a JOIN approvals p USING (approval_id)
-               WHERE p.profile_id = ? AND a.state = 'submitted' AND a.created_at >= datetime('now', '-7 days')""",
-            (profile_id,),
-        ).fetchone()[0]
-
-
 def summarise(prof: dict, results: list[dict], run_id: str | None = None) -> dict:
     matched = sorted((r for r in results if r["outcome"] == "matched"), key=lambda r: -r["score"])
-    cap = prof["data"]["weekly_cap"]
-    remaining = max(cap - applications_this_week(prof["profile_id"]), 0)
+    weekly_cap = prof["data"]["weekly_cap"]
+    remaining = cap.remaining(prof["profile_id"], weekly_cap)
     if len(matched) < remaining:
         cap_note = (f"Found {len(matched)} roles that genuinely fit. Your weekly cap allows {remaining} more; "
                     f"I won't lower the bar to fill the rest.")
@@ -266,7 +257,7 @@ def summarise(prof: dict, results: list[dict], run_id: str | None = None) -> dic
         "profile_id": prof["profile_id"],
         "profile_version": prof["version"],
         "counts": {o: sum(r["outcome"] == o for r in results) for o in ("matched", "uncertain", "skipped")},
-        "weekly_cap": cap,
+        "weekly_cap": weekly_cap,
         "remaining_this_week": remaining,
         "cap_note": cap_note,
         "matched": matched,
@@ -331,5 +322,7 @@ def answer_question(question_id: str, answer: str, use_llm: bool = True) -> dict
         conn.execute("INSERT INTO runs (run_id, kind, status, started_at, finished_at) "
                      "VALUES (?, 'rematch', 'completed', ?, ?)", (run_id, ts, ts))
     redecided = [_decide(prof, jobs.get_job(job_id), run_id, use_llm) for job_id in affected
-                 if current.get(job_id, {}).get("reason_code") == "SKILL_UNCONFIRMED"]
-    return {"question_id": question_id, "answer": answer, "redecided": redecided}
+                 if q["question_key"].startswith("skill:")
+                 and current.get(job_id, {}).get("reason_code") == "SKILL_UNCONFIRMED"]
+    return {"question_id": question_id, "question_key": q["question_key"], "profile_id": q["profile_id"],
+            "answer": answer, "redecided": redecided}
