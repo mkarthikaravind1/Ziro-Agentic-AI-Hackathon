@@ -103,6 +103,27 @@ CREATE TABLE IF NOT EXISTS questions (
     answered_at  TEXT
 );
 
+CREATE TABLE IF NOT EXISTS drafts (
+    draft_id        TEXT PRIMARY KEY,
+    profile_id      TEXT NOT NULL,
+    profile_version INTEGER NOT NULL,
+    job_id          TEXT NOT NULL REFERENCES jobs(job_id),
+    decision_id     TEXT NOT NULL REFERENCES decisions(decision_id),
+    note            TEXT NOT NULL,
+    citations       TEXT NOT NULL,               -- JSON: [{skill, fact_id, quote, source}]
+    firewall        TEXT NOT NULL,               -- JSON: Truth Firewall report
+    generated_by    TEXT NOT NULL,               -- llm:<model> | template
+    created_at      TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS llm_cache (
+    cache_key  TEXT PRIMARY KEY,
+    task       TEXT NOT NULL,
+    model      TEXT NOT NULL,
+    response   TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
+
 -- Approval, action, verification -----------------------------------------
 
 CREATE TABLE IF NOT EXISTS approvals (

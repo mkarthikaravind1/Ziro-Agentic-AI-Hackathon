@@ -1,0 +1,21 @@
+Ananya Rao
+SYNTHETIC DEMO PROFILE - not a real person
+Email: ananya.rao.demo@example.com | Phone: +91 90000 00000 | Bengaluru, India
+
+EDUCATION
+B.Tech in Computer Science and Engineering, Sahyadri Valley Institute of Technology (fictional), Mysuru (2023-2027), CGPA 8.4
+Coursework: Data Structures, Database Systems, Probability and Statistics, Operating Systems
+
+SKILLS
+Languages: Python, JavaScript, SQL, HTML, CSS
+Frameworks and libraries: FastAPI, React, Node.js, pandas, scikit-learn, PyTorch, Hugging Face Transformers
+Tools: Git, Docker, Linux, GitHub Actions for CI/CD
+
+PROJECTS
+Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders; containerised with Docker.
+Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).
+Student Marks Dashboard - React and Node.js web app with charts of class performance, deployed with a GitHub Actions CI/CD pipeline.
+Rainfall Trend Analysis - analysed 20 years of rainfall data with pandas and scikit-learn regression models.
+
+EXPERIENCE
+Open-source contributor (Hacktoberfest 2025) - fixed 4 bugs in a Python CLI tool on GitHub using Git and Linux.

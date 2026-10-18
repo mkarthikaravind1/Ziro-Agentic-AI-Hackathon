@@ -2,12 +2,16 @@ from contextlib import asynccontextmanager
 
 import httpx
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 
 load_dotenv()
 
-from . import db, ingest, jobs  # noqa: E402  (settings read env at call time, after load_dotenv)
+from . import db, ingest, jobs, matcher, writer  # noqa: E402  (settings read env at call time)
+from . import profile as profiles  # noqa: E402
 from .config import get_settings  # noqa: E402
+from .errors import Conflict, Invalid, NotFound  # noqa: E402
 
 
 @asynccontextmanager
@@ -17,6 +21,21 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title="Internship Application Runner", lifespan=lifespan)
+
+
+@app.exception_handler(NotFound)
+def _not_found(_: Request, exc: NotFound):
+    return JSONResponse({"detail": str(exc)}, status_code=404)
+
+
+@app.exception_handler(Conflict)
+def _conflict(_: Request, exc: Conflict):
+    return JSONResponse({"detail": str(exc)}, status_code=409)
+
+
+@app.exception_handler(Invalid)
+def _invalid(_: Request, exc: Invalid):
+    return JSONResponse({"detail": exc.errors}, status_code=422)
 
 
 def get_board_client():
@@ -54,3 +73,95 @@ def api_run(run_id: str):
     if run is None:
         raise HTTPException(404, "Run not found")
     return run
+
+
+# ---- Profile ----
+
+class ProfileConfirm(BaseModel):
+    name: str | None = None
+    email: str | None = None
+    phone: str | None = None
+    cv_url: str | None = None
+    skills: list[str] | None = None
+    extra_skills: list[str] = []
+    locations: list[str] | None = None
+    stipend_floor: int | None = None
+    weekly_cap: int | None = None
+
+
+@app.post("/api/profiles/demo")
+def api_profile_demo():
+    return profiles.public(profiles.create_demo_draft())
+
+
+@app.post("/api/profiles")
+async def api_profile_upload(cv: UploadFile = File(...)):
+    data = await cv.read()
+    if not data.startswith(b"%PDF"):
+        raise Invalid(["Upload the CV as a PDF file"])
+    return profiles.public(profiles.create_draft(profiles.pdf_text(data), cv.filename or "cv.pdf"))
+
+
+@app.get("/api/profiles/{profile_id}")
+def api_profile(profile_id: str):
+    return profiles.public(profiles.get_profile(profile_id))
+
+
+@app.post("/api/profiles/{profile_id}/confirm")
+def api_profile_confirm(profile_id: str, body: ProfileConfirm):
+    return profiles.public(profiles.confirm(profile_id, body.model_dump(exclude_none=True)))
+
+
+# ---- Matching and questions ----
+
+class MatchRequest(BaseModel):
+    profile_id: str
+
+
+class Answer(BaseModel):
+    answer: str
+
+
+@app.post("/api/match")
+def api_match(body: MatchRequest):
+    return matcher.run(body.profile_id)
+
+
+@app.get("/api/decisions")
+def api_decisions(profile_id: str):
+    return {"decisions": matcher.latest_decisions(profile_id)}
+
+
+@app.get("/api/decisions/{decision_id}")
+def api_decision(decision_id: str):
+    decision = matcher.get_decision(decision_id)
+    if decision is None:
+        raise NotFound(f"No decision {decision_id}")
+    return decision
+
+
+@app.get("/api/questions")
+def api_questions(profile_id: str, status: str | None = None):
+    return {"questions": matcher.list_questions(profile_id, status)}
+
+
+@app.post("/api/questions/{question_id}/answer")
+def api_answer(question_id: str, body: Answer):
+    return matcher.answer_question(question_id, body.answer)
+
+
+# ---- Cover notes ----
+
+class DraftRequest(BaseModel):
+    profile_id: str
+    job_id: str
+
+
+@app.post("/api/drafts")
+def api_draft(body: DraftRequest):
+    return writer.draft(body.profile_id, body.job_id)
+
+
+@app.get("/api/drafts/{draft_id}")
+def api_get_draft(draft_id: str):
+    return writer.get_draft(draft_id)
