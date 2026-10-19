@@ -133,6 +133,15 @@ def test_report_buckets_and_traceability(pid, board):
               "action.claimed", "action.submitted", "verification.verified"):
         assert k in kinds, k
 
+    # Another student and a fresh retrieval must not leak into this profile's trace.
+    other = profile.confirm(profile.create_demo_draft()["profile_id"], dict(profile.DEMO_PREFERENCES))
+    from runner import ingest
+    ingest.retrieve(board)
+    matcher.run(other["profile_id"])
+    again = report.trace(pid, applied["job_id"])["timeline"]
+    assert [e["kind"] for e in again].count("decision.matched") == 1
+    assert [e["kind"] for e in again].count("retrieved") == 2 and [e["kind"] for e in again].count("deduped") == 1
+
 
 def test_api_verify_report_trace(board, runner_db):
     app.dependency_overrides[get_board_client] = lambda: board

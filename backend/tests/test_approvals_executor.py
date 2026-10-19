@@ -128,6 +128,7 @@ def test_retries_and_second_approvals_never_resubmit(pid, board):
     third = executor.execute(other["approval_id"], board)
     assert third["outcome"] == "already_done" and third["action_id"] == first["action_id"]
     assert _board_count(board, "a-101") == 1
+    assert _events(first["action_id"]).count("action.resubmit_refused") == 2
 
 
 def test_tc4_timeout_checks_history_and_does_not_resubmit(pid, board):

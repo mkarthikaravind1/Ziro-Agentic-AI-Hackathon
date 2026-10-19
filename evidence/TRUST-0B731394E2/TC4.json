@@ -3,9 +3,9 @@
   "title": "Submit times out → application history checked before any retry",
   "input": "Tessellate AI (a-106): the board stores the application but delays its confirmation page (30 s) beyond the agent's submit timeout (8 s).",
   "expected": "The timeout is detected, board history is checked before any retry, the application is found, nothing is resubmitted, and the receipt is verified independently.",
-  "batch_id": "TRUST-2738F72E75",
-  "started_at": "2026-10-19T06:45:39+00:00",
-  "duration_ms": 8314,
+  "batch_id": "TRUST-0B731394E2",
+  "started_at": "2026-10-19T07:10:41+00:00",
+  "duration_ms": 8391,
   "passed": true,
   "checks": [
     {
@@ -37,10 +37,10 @@
       "detail": "receipt_api+inbox"
     }
   ],
-  "profile_id": "PRF-85F67A4ABC",
-  "actual": "Timed out after 8.0 s; history checked first; found APP-57EFA752FC; 1 attempt; receipt RCPT-A-70D289D1 verified via receipt api+inbox.",
+  "profile_id": "PRF-C2E34827B2",
+  "actual": "Timed out after 8.0 s; history checked first; found APP-0C31D468D0; 1 attempt; receipt RCPT-A-BB7621FA verified via receipt api+inbox.",
   "evidence": {
-    "action_id": "ACT-630950FCFF",
+    "action_id": "ACT-0CA5A5141D",
     "event_sequence": [
       "action.claimed",
       "action.submitting",
@@ -48,9 +48,9 @@
       "history.checked",
       "action.reconciled"
     ],
-    "elapsed_s": 8.1,
+    "elapsed_s": 8.2,
     "board_applications": 1,
-    "receipt_id": "RCPT-A-70D289D1",
+    "receipt_id": "RCPT-A-BB7621FA",
     "verified_by": "receipt_api+inbox"
   },
   "trace_job_id": "JOB-19186F9E8C",

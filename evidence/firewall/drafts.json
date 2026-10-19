@@ -1,0 +1,277 @@
+[
+  {
+    "draft_id": "DRF-1A6C860AF2",
+    "job_id": "JOB-C70E62E5ED",
+    "title": "Backend Developer Intern",
+    "company": "Nimbus Labs",
+    "generated_by": "llm:openai/gpt-oss-20b",
+    "created_at": "2026-10-19T06:25:29+00:00",
+    "final_note": "Dear Nimbus Labs hiring team,\n\nI am a B.Tech Computer Science student with experience building a REST API using Python, FastAPI and SQL that processes over 300 orders daily. I have also contributed to open-source projects, fixing bugs in a Python CLI tool via Git and Linux. My work demonstrates hands-on skills in Python, FastAPI, SQL, Docker and Git, aligning with the Backend Developer Intern role.\n\nRegards,\nAnanya Rao",
+    "citations": [
+      {
+        "skill": "Docker",
+        "fact_id": "F-9C0ACFD6",
+        "quote": "- built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders; containerised with Docker.",
+        "source": "cv"
+      },
+      {
+        "skill": "FastAPI",
+        "fact_id": "F-BC65C776",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "Git",
+        "fact_id": "F-2BE26F89",
+        "quote": "Open-source contributor (Hacktoberfest 2025) - fixed 4 bugs in a Python CLI tool on GitHub using Git and Linux.",
+        "source": "cv"
+      },
+      {
+        "skill": "Linux",
+        "fact_id": "F-935DC493",
+        "quote": "Open-source contributor (Hacktoberfest 2025) - fixed 4 bugs in a Python CLI tool on GitHub using Git and Linux.",
+        "source": "cv"
+      },
+      {
+        "skill": "Python",
+        "fact_id": "F-BFE62B9D",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "SQL",
+        "fact_id": "F-8C4ABF54",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      }
+    ],
+    "firewall": {
+      "initial": {
+        "skills_mentioned": [
+          "Docker",
+          "FastAPI",
+          "Git",
+          "Linux",
+          "Python",
+          "SQL"
+        ],
+        "unsupported": [],
+        "unsupported_numbers": [],
+        "passed": true,
+        "words": 82
+      },
+      "action": "removed_sentences",
+      "removed_sentences": [
+        {
+          "sentence": "The service is containerised with Docker and managed through Git for version control.",
+          "reasons": [
+            "claim not backed by CV: managed through Git for version control"
+          ]
+        }
+      ],
+      "claim_check": "ran",
+      "final": {
+        "skills_mentioned": [
+          "Docker",
+          "FastAPI",
+          "Git",
+          "Linux",
+          "Python",
+          "SQL"
+        ],
+        "unsupported": [],
+        "unsupported_numbers": [],
+        "passed": true,
+        "words": 69
+      },
+      "unknown_citations": [],
+      "llm_error": null
+    }
+  },
+  {
+    "draft_id": "DRF-D52EFAEC36",
+    "job_id": "JOB-D588CE3D66",
+    "title": "Machine Learning Engineering Intern",
+    "company": "Orbitra Systems",
+    "generated_by": "llm:openai/gpt-oss-20b",
+    "created_at": "2026-10-19T06:25:34+00:00",
+    "final_note": "Dear Orbitra Systems hiring team,\n\nI am a B.Tech student in Computer Science and Engineering with a CGPA of 8.4, studying at Sahyadri Valley Institute of Technology. I have built a REST API using Python, FastAPI and SQL that processes over 300 daily orders and containerised it with Docker. I fine-tuned a Hugging Face Transformers model in PyTorch for sentiment analysis achieving 89% accuracy. I also analysed 20 years of rainfall data with pandas and scikit-learn regression models. These experiences align with the Python, PyTorch and scikit-learn skills required for the Machine Learning Engineering Intern role.\n\nRegards,\nAnanya Rao",
+    "citations": [
+      {
+        "skill": "Docker",
+        "fact_id": "F-9C0ACFD6",
+        "quote": "- built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders; containerised with Docker.",
+        "source": "cv"
+      },
+      {
+        "skill": "FastAPI",
+        "fact_id": "F-BC65C776",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "pandas",
+        "fact_id": "F-245996DA",
+        "quote": "Rainfall Trend Analysis - analysed 20 years of rainfall data with pandas and scikit-learn regression models.",
+        "source": "cv"
+      },
+      {
+        "skill": "Python",
+        "fact_id": "F-BFE62B9D",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "PyTorch",
+        "fact_id": "F-1279BFC0",
+        "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+        "source": "cv"
+      },
+      {
+        "skill": "scikit-learn",
+        "fact_id": "F-898BB3D4",
+        "quote": "Rainfall Trend Analysis - analysed 20 years of rainfall data with pandas and scikit-learn regression models.",
+        "source": "cv"
+      },
+      {
+        "skill": "SQL",
+        "fact_id": "F-8C4ABF54",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "Transformers",
+        "fact_id": "F-B799F861",
+        "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+        "source": "cv"
+      }
+    ],
+    "firewall": {
+      "initial": {
+        "skills_mentioned": [
+          "Docker",
+          "FastAPI",
+          "pandas",
+          "Python",
+          "PyTorch",
+          "scikit-learn",
+          "SQL",
+          "Transformers"
+        ],
+        "unsupported": [],
+        "unsupported_numbers": [],
+        "passed": true,
+        "words": 99
+      },
+      "action": "none",
+      "removed_sentences": [],
+      "claim_check": "ran",
+      "final": {
+        "skills_mentioned": [
+          "Docker",
+          "FastAPI",
+          "pandas",
+          "Python",
+          "PyTorch",
+          "scikit-learn",
+          "SQL",
+          "Transformers"
+        ],
+        "unsupported": [],
+        "unsupported_numbers": [],
+        "passed": true,
+        "words": 99
+      },
+      "unknown_citations": [],
+      "llm_error": null
+    }
+  },
+  {
+    "draft_id": "DRF-9E5045F6B7",
+    "job_id": "JOB-19186F9E8C",
+    "title": "NLP Research Intern",
+    "company": "Tessellate AI",
+    "generated_by": "llm:openai/gpt-oss-20b",
+    "created_at": "2026-10-19T06:25:39+00:00",
+    "final_note": "Dear Tessellate AI hiring team,\n\nI fine-tuned a Hugging Face Transformers model in PyTorch for sentiment analysis of product reviews, achieving 89% accuracy. My experience includes building a REST API with Python and FastAPI, handling 300+ daily orders and containerising it with Docker.\n\nRegards,\nAnanya Rao",
+    "citations": [
+      {
+        "skill": "Docker",
+        "fact_id": "F-9C0ACFD6",
+        "quote": "- built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders; containerised with Docker.",
+        "source": "cv"
+      },
+      {
+        "skill": "FastAPI",
+        "fact_id": "F-BC65C776",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "Python",
+        "fact_id": "F-BFE62B9D",
+        "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+        "source": "cv"
+      },
+      {
+        "skill": "PyTorch",
+        "fact_id": "F-1279BFC0",
+        "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+        "source": "cv"
+      },
+      {
+        "skill": "Transformers",
+        "fact_id": "F-B799F861",
+        "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+        "source": "cv"
+      }
+    ],
+    "firewall": {
+      "initial": {
+        "skills_mentioned": [
+          "Docker",
+          "FastAPI",
+          "NLP",
+          "Python",
+          "PyTorch",
+          "Transformers"
+        ],
+        "unsupported": [],
+        "unsupported_numbers": [],
+        "passed": true,
+        "words": 79
+      },
+      "action": "removed_sentences",
+      "removed_sentences": [
+        {
+          "sentence": "I am a B.Tech student in Computer Science and Engineering with a strong background in NLP and Transformers.",
+          "reasons": [
+            "claim not backed by CV: strong background in NLP and Transformers"
+          ]
+        },
+        {
+          "sentence": "I am proficient in Python, PyTorch, Transformers, and have applied statistical methods in data analysis.",
+          "reasons": [
+            "claim not backed by CV: proficient in Python, PyTorch, Transformers, and have applied statistical methods in data analysis"
+          ]
+        }
+      ],
+      "claim_check": "ran",
+      "final": {
+        "skills_mentioned": [
+          "Docker",
+          "FastAPI",
+          "Python",
+          "PyTorch",
+          "Transformers"
+        ],
+        "unsupported": [],
+        "unsupported_numbers": [],
+        "passed": true,
+        "words": 46
+      },
+      "unknown_citations": [],
+      "llm_error": null
+    }
+  }
+]

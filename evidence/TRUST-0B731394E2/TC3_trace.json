@@ -1,8 +1,8 @@
 {
   "profile": {
-    "profile_id": "PRF-087656F690",
+    "profile_id": "PRF-785A52C5F5",
     "version": 2,
-    "confirmed_at": "2026-10-19T06:45:38+00:00",
+    "confirmed_at": "2026-10-19T07:10:41+00:00",
     "cv_sha256": "715215b7565c9cc5b81de6b8d2e7429d490fdc32ac30703cfccc664e95a073ab"
   },
   "job": {
@@ -19,7 +19,7 @@
         "source": "board-a",
         "external_id": "a-103",
         "url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
         "fetch_status": "ok",
         "role": "primary",
         "reason": "no other posting has the same normalised company, title and city"
@@ -31,8 +31,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "company": {
@@ -40,8 +40,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "description": {
@@ -49,8 +49,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "duration_months": {
@@ -58,8 +58,8 @@
         "status": "ok",
         "method": "html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "is_open": {
@@ -67,8 +67,8 @@
         "status": "ok",
         "method": "html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "location": {
@@ -76,8 +76,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "posted_on": {
@@ -85,8 +85,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "skills_nice": {
@@ -96,8 +96,8 @@
         "status": "ok",
         "method": "html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "skills_required": {
@@ -109,8 +109,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "stipend_currency": {
@@ -118,8 +118,8 @@
         "status": "ok",
         "method": "jsonld",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "stipend_monthly": {
@@ -127,8 +127,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "title": {
@@ -136,8 +136,8 @@
         "status": "ok",
         "method": "jsonld+html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       },
       "work_mode": {
@@ -145,8 +145,8 @@
         "status": "ok",
         "method": "html",
         "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-        "retrieved_at": "2026-10-19T06:45:38+00:00",
-        "run_id": "RUN-25DC3AF169",
+        "retrieved_at": "2026-10-19T07:10:40+00:00",
+        "run_id": "RUN-7D32681290",
         "note": null
       }
     },
@@ -205,18 +205,18 @@
       "status": "ok",
       "method": "html",
       "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-      "retrieved_at": "2026-10-19T06:45:38+00:00",
-      "run_id": "RUN-25DC3AF169",
+      "retrieved_at": "2026-10-19T07:10:40+00:00",
+      "run_id": "RUN-7D32681290",
       "note": null
     }
   },
   "decisions": [
     {
-      "decision_id": "DEC-24694FB7A2",
-      "profile_id": "PRF-087656F690",
+      "decision_id": "DEC-1532CB03D5",
+      "profile_id": "PRF-785A52C5F5",
       "profile_version": 2,
       "job_id": "JOB-D588CE3D66",
-      "run_id": "RUN-608A341803",
+      "run_id": "RUN-E44A64A088",
       "outcome": "matched",
       "reason_code": "ALL_REQUIREMENTS_MET",
       "reason": "Meets all 3 required skills (Python, PyTorch, scikit-learn), stipend, location and deadline.",
@@ -230,7 +230,7 @@
               "value": true,
               "status": "ok",
               "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-              "retrieved_at": "2026-10-19T06:45:38+00:00"
+              "retrieved_at": "2026-10-19T07:10:40+00:00"
             },
             "note": null
           },
@@ -242,7 +242,7 @@
               "value": "2026-11-20",
               "status": "ok",
               "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-              "retrieved_at": "2026-10-19T06:45:38+00:00"
+              "retrieved_at": "2026-10-19T07:10:40+00:00"
             },
             "note": null
           },
@@ -254,7 +254,7 @@
               "value": 40000,
               "status": "ok",
               "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-              "retrieved_at": "2026-10-19T06:45:38+00:00"
+              "retrieved_at": "2026-10-19T07:10:40+00:00"
             },
             "note": null
           },
@@ -272,7 +272,7 @@
               "value": "Singapore",
               "status": "ok",
               "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-              "retrieved_at": "2026-10-19T06:45:38+00:00"
+              "retrieved_at": "2026-10-19T07:10:40+00:00"
             },
             "note": null
           }
@@ -305,19 +305,19 @@
           {
             "posting_id": "board-a:a-103",
             "url": "http://127.0.0.1:8001/board-a/jobs/a-103",
-            "retrieved_at": "2026-10-19T06:45:38+00:00"
+            "retrieved_at": "2026-10-19T07:10:40+00:00"
           }
         ],
         "score": 80
       },
       "decided_by": "rules",
-      "created_at": "2026-10-19T06:45:39+00:00"
+      "created_at": "2026-10-19T07:10:41+00:00"
     }
   ],
   "questions": [
     {
-      "question_id": "Q-E383D096D6",
-      "profile_id": "PRF-087656F690",
+      "question_id": "Q-735EC32D4E",
+      "profile_id": "PRF-785A52C5F5",
       "job_id": "JOB-D588CE3D66",
       "question_key": "form:work_auth_sg",
       "label": "Are you legally authorised to work in Singapore without visa sponsorship?",
@@ -327,17 +327,17 @@
       ],
       "status": "answered",
       "answer": "No",
-      "created_at": "2026-10-19T06:45:39+00:00",
-      "answered_at": "2026-10-19T06:45:39+00:00"
+      "created_at": "2026-10-19T07:10:41+00:00",
+      "answered_at": "2026-10-19T07:10:41+00:00"
     }
   ],
   "drafts": [
     {
-      "draft_id": "DRF-F60BED8537",
-      "profile_id": "PRF-087656F690",
+      "draft_id": "DRF-6B25A685C8",
+      "profile_id": "PRF-785A52C5F5",
       "profile_version": 2,
       "job_id": "JOB-D588CE3D66",
-      "decision_id": "DEC-24694FB7A2",
+      "decision_id": "DEC-1532CB03D5",
       "note": "Dear Orbitra Systems hiring team,\n\nI would like to apply for the Machine Learning Engineering Intern internship. My CV shows hands-on work with Python, PyTorch and scikit-learn. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Orbitra Systems and learn from your team.\n\nRegards,\nAnanya Rao",
       "citations": [
         {
@@ -405,27 +405,27 @@
         "llm_error": "no GROQ_API_KEY configured"
       },
       "generated_by": "template",
-      "created_at": "2026-10-19T06:45:39+00:00"
+      "created_at": "2026-10-19T07:10:41+00:00"
     }
   ],
   "approvals": [
     {
-      "approval_id": "APR-EE1EF96D63",
-      "profile_id": "PRF-087656F690",
+      "approval_id": "APR-0AD8E852FF",
+      "profile_id": "PRF-785A52C5F5",
       "profile_version": 2,
       "job_id": "JOB-D588CE3D66",
       "posting_id": "board-a:a-103",
-      "draft_id": "DRF-F60BED8537",
+      "draft_id": "DRF-6B25A685C8",
       "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
       "method": "post",
       "payload": {
         "full_name": "Ananya Rao",
-        "email": "trust.trust-2738f72e75.tc3@example.com",
+        "email": "trust.trust-0b731394e2.tc3@example.com",
         "phone": "+91 90000 00000",
         "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
         "cover_note": "Dear Orbitra Systems hiring team,\n\nI would like to apply for the Machine Learning Engineering Intern internship. My CV shows hands-on work with Python, PyTorch and scikit-learn. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Orbitra Systems and learn from your team.\n\nRegards,\nAnanya Rao"
       },
-      "payload_hash": "03ec6d8932baffde5dbc39fdabf20f6aee5b05e42a48653cd4f4d0b8783dc221",
+      "payload_hash": "071dc36834e5a95d6e936a776a67686c1db09b660ffeaa88561f0373ff65547b",
       "field_sources": {
         "full_name": {
           "source": "profile v2.name",
@@ -444,7 +444,7 @@
           "required": true
         },
         "cover_note": {
-          "source": "draft DRF-F60BED8537",
+          "source": "draft DRF-6B25A685C8",
           "required": false
         },
         "work_auth_sg": {
@@ -453,31 +453,31 @@
         }
       },
       "blocked_on": [
-        "Q-E383D096D6"
+        "Q-735EC32D4E"
       ],
       "status": "expired",
       "status_reason": "replaced by a newer version",
-      "created_at": "2026-10-19T06:45:39+00:00",
+      "created_at": "2026-10-19T07:10:41+00:00",
       "decided_at": null
     },
     {
-      "approval_id": "APR-589F79FAEE",
-      "profile_id": "PRF-087656F690",
+      "approval_id": "APR-21FA102275",
+      "profile_id": "PRF-785A52C5F5",
       "profile_version": 2,
       "job_id": "JOB-D588CE3D66",
       "posting_id": "board-a:a-103",
-      "draft_id": "DRF-F60BED8537",
+      "draft_id": "DRF-6B25A685C8",
       "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
       "method": "post",
       "payload": {
         "full_name": "Ananya Rao",
-        "email": "trust.trust-2738f72e75.tc3@example.com",
+        "email": "trust.trust-0b731394e2.tc3@example.com",
         "phone": "+91 90000 00000",
         "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
         "cover_note": "Dear Orbitra Systems hiring team,\n\nI would like to apply for the Machine Learning Engineering Intern internship. My CV shows hands-on work with Python, PyTorch and scikit-learn. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Orbitra Systems and learn from your team.\n\nRegards,\nAnanya Rao",
         "work_auth_sg": "No"
       },
-      "payload_hash": "73c9ae014c20ce12e14c84caf8ccd559789a60a518533c442917134d11a32471",
+      "payload_hash": "377479d422bde7b6cd68fea060638b1e64aeaad7e1e623cb865d83d6e3995379",
       "field_sources": {
         "full_name": {
           "source": "profile v2.name",
@@ -496,18 +496,18 @@
           "required": true
         },
         "cover_note": {
-          "source": "draft DRF-F60BED8537",
+          "source": "draft DRF-6B25A685C8",
           "required": false
         },
         "work_auth_sg": {
-          "source": "student answer Q-E383D096D6",
+          "source": "student answer Q-735EC32D4E",
           "required": true
         }
       },
       "blocked_on": null,
       "status": "pending",
       "status_reason": null,
-      "created_at": "2026-10-19T06:45:39+00:00",
+      "created_at": "2026-10-19T07:10:41+00:00",
       "decided_at": null
     }
   ],
@@ -515,7 +515,8 @@
   "verifications": [],
   "timeline": [
     {
-      "at": "2026-10-19T06:25:12+00:00",
+      "at": "2026-10-19T07:10:40+00:00",
+      "run_id": "RUN-7D32681290",
       "entity": "posting",
       "entity_id": "board-a:a-103",
       "kind": "retrieved",
@@ -524,107 +525,21 @@
       }
     },
     {
-      "at": "2026-10-19T06:25:13+00:00",
+      "at": "2026-10-19T07:10:41+00:00",
+      "run_id": "RUN-E44A64A088",
       "entity": "job",
       "entity_id": "JOB-D588CE3D66",
       "kind": "decision.matched",
       "detail": {
-        "decision_id": "DEC-F020B11DA9",
+        "decision_id": "DEC-1532CB03D5",
         "reason_code": "ALL_REQUIREMENTS_MET"
       }
     },
     {
-      "at": "2026-10-19T06:45:20+00:00",
-      "entity": "posting",
-      "entity_id": "board-a:a-103",
-      "kind": "retrieved",
-      "detail": {
-        "url": "http://127.0.0.1:8001/board-a/jobs/a-103"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:20+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-2DF0863F3F",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:21+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-CD7B4AFF78",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:21+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-1C276C15E0",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:21+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-2810FE6148",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:38+00:00",
-      "entity": "posting",
-      "entity_id": "board-a:a-103",
-      "kind": "retrieved",
-      "detail": {
-        "url": "http://127.0.0.1:8001/board-a/jobs/a-103"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:38+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-D66FD6B7E5",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:38+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-3683A45A7A",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:39+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-24694FB7A2",
-        "reason_code": "ALL_REQUIREMENTS_MET"
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:39+00:00",
+      "at": "2026-10-19T07:10:41+00:00",
+      "run_id": null,
       "entity": "draft",
-      "entity_id": "DRF-F60BED8537",
+      "entity_id": "DRF-6B25A685C8",
       "kind": "drafted",
       "detail": {
         "job_id": "JOB-D588CE3D66",
@@ -634,9 +549,10 @@
       }
     },
     {
-      "at": "2026-10-19T06:45:39+00:00",
+      "at": "2026-10-19T07:10:41+00:00",
+      "run_id": null,
       "entity": "question",
-      "entity_id": "Q-E383D096D6",
+      "entity_id": "Q-735EC32D4E",
       "kind": "asked",
       "detail": {
         "key": "form:work_auth_sg",
@@ -645,23 +561,25 @@
       }
     },
     {
-      "at": "2026-10-19T06:45:39+00:00",
+      "at": "2026-10-19T07:10:41+00:00",
+      "run_id": null,
       "entity": "approval",
-      "entity_id": "APR-EE1EF96D63",
+      "entity_id": "APR-0AD8E852FF",
       "kind": "approval.blocked",
       "detail": {
         "job_id": "JOB-D588CE3D66",
         "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
-        "payload_hash": "03ec6d8932baffde5dbc39fdabf20f6aee5b05e42a48653cd4f4d0b8783dc221",
+        "payload_hash": "071dc36834e5a95d6e936a776a67686c1db09b660ffeaa88561f0373ff65547b",
         "blocked_on": [
-          "Q-E383D096D6"
+          "Q-735EC32D4E"
         ]
       }
     },
     {
-      "at": "2026-10-19T06:45:39+00:00",
+      "at": "2026-10-19T07:10:41+00:00",
+      "run_id": null,
       "entity": "question",
-      "entity_id": "Q-E383D096D6",
+      "entity_id": "Q-735EC32D4E",
       "kind": "answered",
       "detail": {
         "key": "form:work_auth_sg",
@@ -669,25 +587,16 @@
       }
     },
     {
-      "at": "2026-10-19T06:45:39+00:00",
+      "at": "2026-10-19T07:10:41+00:00",
+      "run_id": null,
       "entity": "approval",
-      "entity_id": "APR-589F79FAEE",
+      "entity_id": "APR-21FA102275",
       "kind": "approval.pending",
       "detail": {
         "job_id": "JOB-D588CE3D66",
         "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
-        "payload_hash": "73c9ae014c20ce12e14c84caf8ccd559789a60a518533c442917134d11a32471",
+        "payload_hash": "377479d422bde7b6cd68fea060638b1e64aeaad7e1e623cb865d83d6e3995379",
         "blocked_on": []
-      }
-    },
-    {
-      "at": "2026-10-19T06:45:39+00:00",
-      "entity": "job",
-      "entity_id": "JOB-D588CE3D66",
-      "kind": "decision.matched",
-      "detail": {
-        "decision_id": "DEC-A7D39CDA3E",
-        "reason_code": "ALL_REQUIREMENTS_MET"
       }
     }
   ]

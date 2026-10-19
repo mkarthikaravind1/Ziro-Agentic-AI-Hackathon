@@ -120,11 +120,25 @@ def trace(profile_id: str, job_id: str) -> dict:
         ids = ([job_id] + [p["posting_id"] for p in job["postings"]] + [q["question_id"] for q in questions]
                + [x["draft_id"] for x in drafts] + [x["approval_id"] for x in approvals]
                + ([action["action_id"]] if action else []))
-        events = _rows(conn, f"SELECT at, entity, entity_id, kind, detail FROM events WHERE entity_id IN "
+        events = _rows(conn, f"SELECT at, run_id, entity, entity_id, kind, detail FROM events WHERE entity_id IN "
                              f"({','.join('?' * len(ids))}) ORDER BY event_id", ids)
 
     def unjson(row: dict, *keys) -> dict:
         return {**row, **{k: json.loads(row[k]) if row.get(k) else row.get(k) for k in keys}}
+
+    # Jobs and postings are shared by every profile and every retrieval run. Keep only this profile's
+    # decisions and the retrieval run that produced the field values shown above.
+    decision_ids = {d["decision_id"] for d in decisions}
+    retrieval_run = job["fields"]["title"]["run_id"]
+
+    def belongs(e: dict) -> bool:
+        if e["kind"].startswith("decision."):
+            return (json.loads(e["detail"] or "{}")).get("decision_id") in decision_ids
+        if e["entity"] == "posting" or e["kind"] == "deduped":
+            return e["run_id"] == retrieval_run
+        return True
+
+    events = [e for e in events if belongs(e)]
 
     return {
         "profile": {"profile_id": profile_id, "version": prof["version"], "confirmed_at": prof["confirmed_at"],

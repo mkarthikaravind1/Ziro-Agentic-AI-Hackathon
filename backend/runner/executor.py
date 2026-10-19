@@ -121,6 +121,9 @@ def execute(approval_id: str, client: httpx.Client) -> dict:
                     "message": "This application is being submitted by another request; not submitting twice."}
         action = _update(action["action_id"], "action.stale", {"age_s": int(age)}, state="unknown")
     if not created and action["state"] in ("submitted", "action_required"):
+        with db.connect() as conn:
+            db.log_event(conn, "action", action["action_id"], "action.resubmit_refused",
+                         {"approval_id": ap["approval_id"], "state": action["state"]})
         return {**action, "outcome": "already_done",
                 "message": f"Not resubmitted: this job already has action {action['action_id']} ({action['state']})."}
     if not created and action["approval_id"] != ap["approval_id"]:

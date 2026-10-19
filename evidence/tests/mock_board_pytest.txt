@@ -1,0 +1,15 @@
+plugins: anyio-4.15.1
+collecting ... collected 10 items
+
+tests/test_board.py::test_boards_list_all_postings PASSED                [ 10%]
+tests/test_board.py::test_detail_has_jsonld_and_form PASSED              [ 20%]
+tests/test_board.py::test_tc1_two_applications_get_distinct_receipts PASSED [ 30%]
+tests/test_board.py::test_tc2_same_role_cross_posted PASSED              [ 40%]
+tests/test_board.py::test_tc3_work_auth_question_required PASSED         [ 50%]
+tests/test_board.py::test_tc4_slow_job_is_recorded_in_history PASSED     [ 60%]
+tests/test_board.py::test_otp_job_needs_student_code PASSED              [ 70%]
+tests/test_board.py::test_closed_posting_rejects PASSED                  [ 80%]
+tests/test_board.py::test_missing_core_fields_not_recorded PASSED        [ 90%]
+tests/test_board.py::test_reset PASSED                                   [100%]
+
+============================= 10 passed in 0.56s ==============================
