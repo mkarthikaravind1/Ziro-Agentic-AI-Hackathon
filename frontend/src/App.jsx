@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { BadgeCheck, CheckCircle2, ClipboardCheck, Search, ShieldCheck, UserRound, XCircle } from 'lucide-react'
 import { api } from './api.js'
 import { initials } from './format.js'
+import { useTheme } from './theme.js'
 import { ThemeSwitch } from './components/ui.jsx'
 import ProfileTab from './tabs/ProfileTab.jsx'
 import MatchesTab from './tabs/MatchesTab.jsx'
@@ -57,6 +58,7 @@ export default function App() {
   const [progress, setProgress] = useState({})
   const [toasts, setToasts] = useState([])
   const [version, setVersion] = useState(0)
+  const [theme, setTheme] = useTheme()
 
   const toast = useCallback((text, tone = '') => {
     const id = Math.random()
@@ -131,13 +133,13 @@ export default function App() {
               </div>
             </div>
           )}
-          <ThemeSwitch />
+          <ThemeSwitch mode={theme} setMode={setTheme} />
         </div>
       </aside>
 
       <header className="mobilebar">
         <Brand />
-        <ThemeSwitch compact />
+        <ThemeSwitch mode={theme} setMode={setTheme} compact />
       </header>
 
       <main className="page">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { AlertTriangle, Check, CheckCircle2, HelpCircle, Info, Monitor, Moon, Sun, X, XCircle } from 'lucide-react'
 
 export function Pill({ tone = '', icon: Icon, children }) {
@@ -92,23 +92,13 @@ export function Skeleton({ cards = 2 }) {
   ))
 }
 
-const THEME_KEY = 'proofapply.theme'
 const MODES = [
   { id: 'light', label: 'Light', icon: Sun },
   { id: 'dark', label: 'Dark', icon: Moon },
   { id: 'system', label: 'Auto', icon: Monitor },
 ]
 
-export function ThemeSwitch({ compact = false }) {
-  const [mode, setMode] = useState(() => {
-    try { return localStorage.getItem(THEME_KEY) || 'system' } catch { return 'system' }
-  })
-  useEffect(() => {
-    const root = document.documentElement
-    if (mode === 'system') root.removeAttribute('data-theme')
-    else root.setAttribute('data-theme', mode)
-    try { mode === 'system' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, mode) } catch { /* storage unavailable */ }
-  }, [mode])
+export function ThemeSwitch({ mode, setMode, compact = false }) {
   return (
     <div className="seg" role="group" aria-label="Colour theme">
       {MODES.map(({ id, label, icon: Icon }) => (
