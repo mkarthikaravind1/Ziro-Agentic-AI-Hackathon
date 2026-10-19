@@ -1,0 +1,58 @@
+{
+  "tc": "TC2",
+  "title": "Same role on two boards → counted and applied once",
+  "input": "Nimbus Labs 'Backend Developer Intern' appears on InternHub (a-101, Bengaluru) and CampusCareers (b-204, 'Nimbus Labs Pvt. Ltd.', Bangalore). The student then tries to apply twice.",
+  "expected": "The two postings are merged into one job; only one application reaches the board.",
+  "batch_id": "TRUST-2738F72E75",
+  "started_at": "2026-10-19T06:45:38+00:00",
+  "duration_ms": 275,
+  "passed": true,
+  "checks": [
+    {
+      "check": "a-101 and b-204 merged into one job",
+      "passed": true,
+      "detail": "2 postings share company='nimbus labs', title='backend developer intern', city='bengaluru' after normalising (board-b:b-204: company 'Nimbus Labs Pvt. Ltd.' -> 'nimbus labs'; board-b:b-204: city 'Bangalore' -> 'bengaluru')"
+    },
+    {
+      "check": "postings counted once",
+      "passed": true,
+      "detail": "14 postings → 13 jobs"
+    },
+    {
+      "check": "first application submitted",
+      "passed": true,
+      "detail": "submitted"
+    },
+    {
+      "check": "retrying the same approval does not resubmit",
+      "passed": true,
+      "detail": "Not resubmitted: this job already has action ACT-7F3D4DA97A (submitted)."
+    },
+    {
+      "check": "a second, edited approval for the same role does not resubmit",
+      "passed": true,
+      "detail": "Not resubmitted: this job already has action ACT-7F3D4DA97A (submitted)."
+    },
+    {
+      "check": "board received exactly one application for this role",
+      "passed": true,
+      "detail": 1
+    }
+  ],
+  "profile_id": "PRF-6F5EA10E20",
+  "actual": "14 postings became 13 jobs; two attempts to apply again were refused; the board holds 1 application.",
+  "evidence": {
+    "merge_reason": "2 postings share company='nimbus labs', title='backend developer intern', city='bengaluru' after normalising (board-b:b-204: company 'Nimbus Labs Pvt. Ltd.' -> 'nimbus labs'; board-b:b-204: city 'Bangalore' -> 'bengaluru')",
+    "job_id": "JOB-C70E62E5ED",
+    "action_id": "ACT-7F3D4DA97A",
+    "idempotency_key": "PRF-6F5EA10E20:JOB-C70E62E5ED",
+    "retry_outcome": "already_done",
+    "second_approval_outcome": "already_done",
+    "board_applications_for_role": 1
+  },
+  "trace_job_id": "JOB-C70E62E5ED",
+  "environment": {
+    "board": "http://127.0.0.1:8001",
+    "cover_notes": "template (LLM off for reproducible runs)"
+  }
+}

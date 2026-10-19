@@ -1,0 +1,754 @@
+{
+  "profile": {
+    "profile_id": "PRF-85F67A4ABC",
+    "version": 2,
+    "confirmed_at": "2026-10-19T06:45:39+00:00",
+    "cv_sha256": "715215b7565c9cc5b81de6b8d2e7429d490fdc32ac30703cfccc664e95a073ab"
+  },
+  "job": {
+    "job_id": "JOB-19186F9E8C",
+    "canonical_key": "tessellate ai|nlp research intern|bengaluru",
+    "normalised": {
+      "company": "tessellate ai",
+      "title": "nlp research intern",
+      "city": "bengaluru"
+    },
+    "postings": [
+      {
+        "posting_id": "board-a:a-106",
+        "source": "board-a",
+        "external_id": "a-106",
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "fetch_status": "ok",
+        "role": "primary",
+        "reason": "no other posting has the same normalised company, title and city"
+      }
+    ],
+    "fields": {
+      "apply_by": {
+        "value": "2026-11-25",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "company": {
+        "value": "Tessellate AI",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "description": {
+        "value": "Run experiments on retrieval-augmented generation for Indian-language documents and write up results.",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "duration_months": {
+        "value": 6,
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "is_open": {
+        "value": true,
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "location": {
+        "value": "Bengaluru",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "posted_on": {
+        "value": "2026-10-13",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "skills_nice": {
+        "value": [
+          "PyTorch"
+        ],
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "skills_required": {
+        "value": [
+          "Python",
+          "NLP",
+          "Transformers"
+        ],
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "stipend_currency": {
+        "value": "INR",
+        "status": "ok",
+        "method": "jsonld",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "stipend_monthly": {
+        "value": 35000,
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "title": {
+        "value": "NLP Research Intern",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "work_mode": {
+        "value": "On-site",
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      }
+    },
+    "application_form": {
+      "value": {
+        "action": "http://127.0.0.1:8001/board-a/jobs/a-106/apply",
+        "method": "post",
+        "fields": [
+          {
+            "name": "full_name",
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "name": "email",
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "options": null
+          },
+          {
+            "name": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": false,
+            "options": null
+          },
+          {
+            "name": "cv_url",
+            "label": "CV link",
+            "type": "url",
+            "required": true,
+            "options": null
+          },
+          {
+            "name": "cover_note",
+            "label": "Cover note",
+            "type": "textarea",
+            "required": false,
+            "options": null
+          }
+        ]
+      },
+      "status": "ok",
+      "method": "html",
+      "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+      "retrieved_at": "2026-10-19T06:45:38+00:00",
+      "run_id": "RUN-25DC3AF169",
+      "note": null
+    }
+  },
+  "decisions": [
+    {
+      "decision_id": "DEC-61447CA083",
+      "profile_id": "PRF-85F67A4ABC",
+      "profile_version": 2,
+      "job_id": "JOB-19186F9E8C",
+      "run_id": "RUN-A099547F66",
+      "outcome": "matched",
+      "reason_code": "ALL_REQUIREMENTS_MET",
+      "reason": "Meets all 3 required skills (Python, NLP, Transformers), stipend, location and deadline.",
+      "evidence": {
+        "checks": [
+          {
+            "check": "posting is open",
+            "passed": true,
+            "expected": true,
+            "actual": {
+              "value": true,
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          },
+          {
+            "check": "deadline not passed",
+            "passed": true,
+            "expected": ">= 2026-10-19",
+            "actual": {
+              "value": "2026-11-25",
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          },
+          {
+            "check": "stipend meets floor",
+            "passed": true,
+            "expected": ">= 15000 INR/month",
+            "actual": {
+              "value": 35000,
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          },
+          {
+            "check": "location preferred",
+            "passed": true,
+            "expected": [
+              "Bengaluru",
+              "Hyderabad",
+              "Mumbai",
+              "Remote",
+              "Singapore"
+            ],
+            "actual": {
+              "value": "Bengaluru",
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          }
+        ],
+        "skills": [
+          {
+            "skill": "Python",
+            "status": "supported",
+            "fact_id": "F-BFE62B9D",
+            "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+            "source": "cv"
+          },
+          {
+            "skill": "NLP",
+            "status": "supported",
+            "fact_id": "F-C9FFCF07",
+            "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+            "source": "cv"
+          },
+          {
+            "skill": "Transformers",
+            "status": "supported",
+            "fact_id": "F-B799F861",
+            "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+            "source": "cv"
+          }
+        ],
+        "nice_to_have_hits": [
+          "PyTorch"
+        ],
+        "sources": [
+          {
+            "posting_id": "board-a:a-106",
+            "url": "http://127.0.0.1:8001/board-a/jobs/a-106",
+            "retrieved_at": "2026-10-19T06:45:38+00:00"
+          }
+        ],
+        "score": 100
+      },
+      "decided_by": "rules",
+      "created_at": "2026-10-19T06:45:39+00:00"
+    }
+  ],
+  "questions": [],
+  "drafts": [
+    {
+      "draft_id": "DRF-3184AC09BE",
+      "profile_id": "PRF-85F67A4ABC",
+      "profile_version": 2,
+      "job_id": "JOB-19186F9E8C",
+      "decision_id": "DEC-61447CA083",
+      "note": "Dear Tessellate AI hiring team,\n\nI would like to apply for the NLP Research Intern internship. My CV shows hands-on work with Python, NLP and Transformers. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Tessellate AI and learn from your team.\n\nRegards,\nAnanya Rao",
+      "citations": [
+        {
+          "skill": "NLP",
+          "fact_id": "F-C9FFCF07",
+          "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+          "source": "cv"
+        },
+        {
+          "skill": "Python",
+          "fact_id": "F-BFE62B9D",
+          "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+          "source": "cv"
+        },
+        {
+          "skill": "PyTorch",
+          "fact_id": "F-1279BFC0",
+          "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+          "source": "cv"
+        },
+        {
+          "skill": "Transformers",
+          "fact_id": "F-B799F861",
+          "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+          "source": "cv"
+        }
+      ],
+      "firewall": {
+        "initial": {
+          "skills_mentioned": [
+            "NLP",
+            "Python",
+            "PyTorch",
+            "Transformers"
+          ],
+          "unsupported": [],
+          "unsupported_numbers": [],
+          "passed": true,
+          "words": 71
+        },
+        "action": "none",
+        "removed_sentences": [],
+        "claim_check": "not run",
+        "final": {
+          "skills_mentioned": [
+            "NLP",
+            "Python",
+            "PyTorch",
+            "Transformers"
+          ],
+          "unsupported": [],
+          "unsupported_numbers": [],
+          "passed": true,
+          "words": 71
+        },
+        "unknown_citations": [],
+        "llm_error": "no GROQ_API_KEY configured"
+      },
+      "generated_by": "template",
+      "created_at": "2026-10-19T06:45:39+00:00"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-2CCA74E274",
+      "profile_id": "PRF-85F67A4ABC",
+      "profile_version": 2,
+      "job_id": "JOB-19186F9E8C",
+      "posting_id": "board-a:a-106",
+      "draft_id": "DRF-3184AC09BE",
+      "destination": "http://127.0.0.1:8001/board-a/jobs/a-106/apply",
+      "method": "post",
+      "payload": {
+        "full_name": "Ananya Rao",
+        "email": "trust.trust-2738f72e75.tc4@example.com",
+        "phone": "+91 90000 00000",
+        "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
+        "cover_note": "Dear Tessellate AI hiring team,\n\nI would like to apply for the NLP Research Intern internship. My CV shows hands-on work with Python, NLP and Transformers. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Tessellate AI and learn from your team.\n\nRegards,\nAnanya Rao"
+      },
+      "payload_hash": "cca4f30f90d1778fc079e8c06a3cabd3b57bca6ce46fdf31b2bd52b09e990bfb",
+      "field_sources": {
+        "full_name": {
+          "source": "profile v2.name",
+          "required": true
+        },
+        "email": {
+          "source": "profile v2.email",
+          "required": true
+        },
+        "phone": {
+          "source": "profile v2.phone",
+          "required": false
+        },
+        "cv_url": {
+          "source": "profile v2.cv_url",
+          "required": true
+        },
+        "cover_note": {
+          "source": "draft DRF-3184AC09BE",
+          "required": false
+        }
+      },
+      "blocked_on": null,
+      "status": "approved",
+      "status_reason": null,
+      "created_at": "2026-10-19T06:45:39+00:00",
+      "decided_at": "2026-10-19T06:45:39+00:00"
+    }
+  ],
+  "action": {
+    "action_id": "ACT-630950FCFF",
+    "idempotency_key": "PRF-85F67A4ABC:JOB-19186F9E8C",
+    "profile_id": "PRF-85F67A4ABC",
+    "approval_id": "APR-2CCA74E274",
+    "job_id": "JOB-19186F9E8C",
+    "payload_hash": "cca4f30f90d1778fc079e8c06a3cabd3b57bca6ce46fdf31b2bd52b09e990bfb",
+    "state": "submitted",
+    "attempts": 1,
+    "board_application_id": "APP-57EFA752FC",
+    "last_error": null,
+    "detail": {
+      "destination": "http://127.0.0.1:8001/board-a/jobs/a-106/apply",
+      "posting_id": "board-a:a-106",
+      "log": [
+        {
+          "at": "2026-10-19T06:45:39+00:00",
+          "event": "action.submitting",
+          "attempt": 1
+        },
+        {
+          "at": "2026-10-19T06:45:47+00:00",
+          "event": "action.timeout",
+          "error": "ReadTimeout",
+          "timeout_s": 8.0
+        },
+        {
+          "at": "2026-10-19T06:45:47+00:00",
+          "event": "history.checked",
+          "url": "http://127.0.0.1:8001/api/applications",
+          "result": "found",
+          "application": {
+            "application_id": "APP-57EFA752FC",
+            "receipt_id": "RCPT-A-70D289D1",
+            "job_id": "a-106",
+            "board": "a",
+            "job_title": "NLP Research Intern",
+            "company": "Tessellate AI",
+            "full_name": "Ananya Rao",
+            "email": "trust.trust-2738f72e75.tc4@example.com",
+            "phone": "+91 90000 00000",
+            "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
+            "cover_note": "Dear Tessellate AI hiring team,\n\nI would like to apply for the NLP Research Intern internship. My CV shows hands-on work with Python, NLP and Transformers. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Tessellate AI and learn from your team.\n\nRegards,\nAnanya Rao",
+            "answers": {},
+            "status": "received",
+            "submitted_at": "2026-10-19T06:45:39+00:00",
+            "received_at": "2026-10-19T06:45:39+00:00"
+          },
+          "error": null
+        },
+        {
+          "at": "2026-10-19T06:45:47+00:00",
+          "event": "action.reconciled",
+          "from": "history",
+          "board_status": "received"
+        }
+      ]
+    },
+    "created_at": "2026-10-19T06:45:39+00:00",
+    "updated_at": "2026-10-19T06:45:47+00:00"
+  },
+  "verifications": [
+    {
+      "verification_id": "VER-BE33488185",
+      "action_id": "ACT-630950FCFF",
+      "state": "verified",
+      "receipt_id": "RCPT-A-70D289D1",
+      "method": "receipt_api+inbox",
+      "evidence": {
+        "claimed_receipt": "RCPT-A-70D289D1",
+        "claimed_from": "history",
+        "receipt_api": {
+          "url": "http://127.0.0.1:8001/api/receipts/RCPT-A-70D289D1",
+          "http_status": 200,
+          "mismatches": [],
+          "record": {
+            "receipt_id": "RCPT-A-70D289D1",
+            "application_id": "APP-57EFA752FC",
+            "job_id": "a-106",
+            "status": "received",
+            "received_at": "2026-10-19T06:45:39+00:00"
+          }
+        },
+        "inbox": {
+          "url": "http://127.0.0.1:8001/api/inbox",
+          "message_id": "MSG-APP-57EFA752FC-RCV",
+          "subject": "Application received: NLP Research Intern at Tessellate AI",
+          "sent_at": "2026-10-19T06:45:39+00:00"
+        },
+        "reason": "receipt matches job, email and application; confirmed by inbox",
+        "check": 1
+      },
+      "checked_at": "2026-10-19T06:45:47+00:00"
+    }
+  ],
+  "timeline": [
+    {
+      "at": "2026-10-19T06:25:12+00:00",
+      "entity": "posting",
+      "entity_id": "board-a:a-106",
+      "kind": "retrieved",
+      "detail": {
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-106"
+      }
+    },
+    {
+      "at": "2026-10-19T06:25:12+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-5C5545D339",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:20+00:00",
+      "entity": "posting",
+      "entity_id": "board-a:a-106",
+      "kind": "retrieved",
+      "detail": {
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-106"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:20+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-216858734F",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:21+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-D6DEA1F635",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:21+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-61B5D22926",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:21+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-14E37FD6FB",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "posting",
+      "entity_id": "board-a:a-106",
+      "kind": "retrieved",
+      "detail": {
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-106"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-5D995C7263",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-2402A13170",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-3DACE1CB28",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "job",
+      "entity_id": "JOB-19186F9E8C",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-61447CA083",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "draft",
+      "entity_id": "DRF-3184AC09BE",
+      "kind": "drafted",
+      "detail": {
+        "job_id": "JOB-19186F9E8C",
+        "generated_by": "template",
+        "firewall_action": "none",
+        "removed": 0
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "approval",
+      "entity_id": "APR-2CCA74E274",
+      "kind": "approval.pending",
+      "detail": {
+        "job_id": "JOB-19186F9E8C",
+        "destination": "http://127.0.0.1:8001/board-a/jobs/a-106/apply",
+        "payload_hash": "cca4f30f90d1778fc079e8c06a3cabd3b57bca6ce46fdf31b2bd52b09e990bfb",
+        "blocked_on": []
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "approval",
+      "entity_id": "APR-2CCA74E274",
+      "kind": "approval.approved",
+      "detail": {
+        "payload_hash": "cca4f30f90d1778fc079e8c06a3cabd3b57bca6ce46fdf31b2bd52b09e990bfb",
+        "destination": "http://127.0.0.1:8001/board-a/jobs/a-106/apply"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "action",
+      "entity_id": "ACT-630950FCFF",
+      "kind": "action.claimed",
+      "detail": {
+        "idempotency_key": "PRF-85F67A4ABC:JOB-19186F9E8C",
+        "approval_id": "APR-2CCA74E274"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "action",
+      "entity_id": "ACT-630950FCFF",
+      "kind": "action.submitting",
+      "detail": {
+        "attempt": 1
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:47+00:00",
+      "entity": "action",
+      "entity_id": "ACT-630950FCFF",
+      "kind": "action.timeout",
+      "detail": {
+        "error": "ReadTimeout",
+        "timeout_s": 8.0,
+        "state": "unknown"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:47+00:00",
+      "entity": "action",
+      "entity_id": "ACT-630950FCFF",
+      "kind": "history.checked",
+      "detail": {
+        "url": "http://127.0.0.1:8001/api/applications",
+        "result": "found",
+        "application": {
+          "application_id": "APP-57EFA752FC",
+          "receipt_id": "RCPT-A-70D289D1",
+          "job_id": "a-106",
+          "board": "a",
+          "job_title": "NLP Research Intern",
+          "company": "Tessellate AI",
+          "full_name": "Ananya Rao",
+          "email": "trust.trust-2738f72e75.tc4@example.com",
+          "phone": "+91 90000 00000",
+          "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
+          "cover_note": "Dear Tessellate AI hiring team,\n\nI would like to apply for the NLP Research Intern internship. My CV shows hands-on work with Python, NLP and Transformers. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Tessellate AI and learn from your team.\n\nRegards,\nAnanya Rao",
+          "answers": {},
+          "status": "received",
+          "submitted_at": "2026-10-19T06:45:39+00:00",
+          "received_at": "2026-10-19T06:45:39+00:00"
+        },
+        "error": null
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:47+00:00",
+      "entity": "action",
+      "entity_id": "ACT-630950FCFF",
+      "kind": "action.reconciled",
+      "detail": {
+        "from": "history",
+        "board_status": "received",
+        "state": "submitted"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:47+00:00",
+      "entity": "action",
+      "entity_id": "ACT-630950FCFF",
+      "kind": "verification.verified",
+      "detail": {
+        "verification_id": "VER-BE33488185",
+        "receipt_id": "RCPT-A-70D289D1",
+        "reason": "receipt matches job, email and application; confirmed by inbox"
+      }
+    }
+  ]
+}

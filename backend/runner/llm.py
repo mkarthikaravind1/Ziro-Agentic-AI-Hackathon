@@ -7,6 +7,8 @@ import hashlib
 import json
 import os
 import time
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 import httpx
 from pydantic import BaseModel, ValidationError
@@ -25,8 +27,21 @@ def model_name() -> str:
     return os.getenv("GROQ_MODEL") or DEFAULT_MODEL
 
 
+_forced_off: ContextVar[bool] = ContextVar("llm_forced_off", default=False)
+
+
+@contextmanager
+def disabled():
+    """Use the deterministic paths only (e.g. for reproducible test runs)."""
+    token = _forced_off.set(True)
+    try:
+        yield
+    finally:
+        _forced_off.reset(token)
+
+
 def enabled() -> bool:
-    return bool(os.getenv("GROQ_API_KEY")) and os.getenv("LLM_DISABLED") != "1"
+    return bool(os.getenv("GROQ_API_KEY")) and os.getenv("LLM_DISABLED") != "1" and not _forced_off.get()
 
 
 def complete_json(task: str, system: str, user: str, schema: dict, out: type[BaseModel],

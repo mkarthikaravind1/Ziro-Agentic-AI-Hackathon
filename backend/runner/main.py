@@ -3,12 +3,12 @@ from contextlib import asynccontextmanager
 import httpx
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 from pydantic import BaseModel
 
 load_dotenv()
 
-from . import approvals, db, executor, ingest, jobs, matcher, report, verifier, writer  # noqa: E402
+from . import approvals, db, executor, ingest, jobs, matcher, report, trust, verifier, writer  # noqa: E402
 from . import profile as profiles  # noqa: E402
 from .config import get_settings  # noqa: E402
 from .errors import Conflict, Invalid, NotFound  # noqa: E402
@@ -252,3 +252,27 @@ def api_trace(job_id: str, profile_id: str):
     if jobs.get_job(job_id) is None:
         raise NotFound(f"No job {job_id}")
     return report.trace(profile_id, job_id)
+
+
+# ---- Trust Challenge (official test cases) ----
+
+class TrustRun(BaseModel):
+    tests: list[str] | None = None
+
+
+@app.post("/api/trust/run")
+def api_trust_run(body: TrustRun, client: httpx.Client = Depends(get_board_client)):
+    unknown = [t for t in (body.tests or []) if t not in trust.TESTS]
+    if unknown:
+        raise Invalid([f"unknown test case(s): {', '.join(unknown)}"])
+    return trust.run(client, body.tests)
+
+
+@app.get("/api/trust")
+def api_trust_latest():
+    return trust.latest()
+
+
+@app.get("/api/trust/summary.md", response_class=PlainTextResponse)
+def api_trust_markdown():
+    return trust.markdown([t["result"] for t in trust.latest()["tests"] if t["result"]])

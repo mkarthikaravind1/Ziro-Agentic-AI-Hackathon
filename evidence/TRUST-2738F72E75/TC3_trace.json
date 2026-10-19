@@ -1,0 +1,694 @@
+{
+  "profile": {
+    "profile_id": "PRF-087656F690",
+    "version": 2,
+    "confirmed_at": "2026-10-19T06:45:38+00:00",
+    "cv_sha256": "715215b7565c9cc5b81de6b8d2e7429d490fdc32ac30703cfccc664e95a073ab"
+  },
+  "job": {
+    "job_id": "JOB-D588CE3D66",
+    "canonical_key": "orbitra systems|machine learning engineering intern|singapore",
+    "normalised": {
+      "company": "orbitra systems",
+      "title": "machine learning engineering intern",
+      "city": "singapore"
+    },
+    "postings": [
+      {
+        "posting_id": "board-a:a-103",
+        "source": "board-a",
+        "external_id": "a-103",
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "fetch_status": "ok",
+        "role": "primary",
+        "reason": "no other posting has the same normalised company, title and city"
+      }
+    ],
+    "fields": {
+      "apply_by": {
+        "value": "2026-11-20",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "company": {
+        "value": "Orbitra Systems",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "description": {
+        "value": "Train and evaluate computer-vision models for satellite imagery. The role is based in our Singapore office.",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "duration_months": {
+        "value": 6,
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "is_open": {
+        "value": true,
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "location": {
+        "value": "Singapore",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "posted_on": {
+        "value": "2026-10-10",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "skills_nice": {
+        "value": [
+          "MLOps"
+        ],
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "skills_required": {
+        "value": [
+          "Python",
+          "PyTorch",
+          "scikit-learn"
+        ],
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "stipend_currency": {
+        "value": "INR",
+        "status": "ok",
+        "method": "jsonld",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "stipend_monthly": {
+        "value": 40000,
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "title": {
+        "value": "Machine Learning Engineering Intern",
+        "status": "ok",
+        "method": "jsonld+html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      },
+      "work_mode": {
+        "value": "On-site",
+        "status": "ok",
+        "method": "html",
+        "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+        "retrieved_at": "2026-10-19T06:45:38+00:00",
+        "run_id": "RUN-25DC3AF169",
+        "note": null
+      }
+    },
+    "application_form": {
+      "value": {
+        "action": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
+        "method": "post",
+        "fields": [
+          {
+            "name": "full_name",
+            "label": "Full name",
+            "type": "text",
+            "required": true,
+            "options": null
+          },
+          {
+            "name": "email",
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "options": null
+          },
+          {
+            "name": "phone",
+            "label": "Phone",
+            "type": "tel",
+            "required": false,
+            "options": null
+          },
+          {
+            "name": "cv_url",
+            "label": "CV link",
+            "type": "url",
+            "required": true,
+            "options": null
+          },
+          {
+            "name": "cover_note",
+            "label": "Cover note",
+            "type": "textarea",
+            "required": false,
+            "options": null
+          },
+          {
+            "name": "work_auth_sg",
+            "label": "Are you legally authorised to work in Singapore without visa sponsorship?",
+            "type": "select",
+            "required": true,
+            "options": [
+              "Yes",
+              "No"
+            ]
+          }
+        ]
+      },
+      "status": "ok",
+      "method": "html",
+      "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+      "retrieved_at": "2026-10-19T06:45:38+00:00",
+      "run_id": "RUN-25DC3AF169",
+      "note": null
+    }
+  },
+  "decisions": [
+    {
+      "decision_id": "DEC-24694FB7A2",
+      "profile_id": "PRF-087656F690",
+      "profile_version": 2,
+      "job_id": "JOB-D588CE3D66",
+      "run_id": "RUN-608A341803",
+      "outcome": "matched",
+      "reason_code": "ALL_REQUIREMENTS_MET",
+      "reason": "Meets all 3 required skills (Python, PyTorch, scikit-learn), stipend, location and deadline.",
+      "evidence": {
+        "checks": [
+          {
+            "check": "posting is open",
+            "passed": true,
+            "expected": true,
+            "actual": {
+              "value": true,
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          },
+          {
+            "check": "deadline not passed",
+            "passed": true,
+            "expected": ">= 2026-10-19",
+            "actual": {
+              "value": "2026-11-20",
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          },
+          {
+            "check": "stipend meets floor",
+            "passed": true,
+            "expected": ">= 15000 INR/month",
+            "actual": {
+              "value": 40000,
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          },
+          {
+            "check": "location preferred",
+            "passed": true,
+            "expected": [
+              "Bengaluru",
+              "Hyderabad",
+              "Mumbai",
+              "Remote",
+              "Singapore"
+            ],
+            "actual": {
+              "value": "Singapore",
+              "status": "ok",
+              "source_url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+              "retrieved_at": "2026-10-19T06:45:38+00:00"
+            },
+            "note": null
+          }
+        ],
+        "skills": [
+          {
+            "skill": "Python",
+            "status": "supported",
+            "fact_id": "F-BFE62B9D",
+            "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+            "source": "cv"
+          },
+          {
+            "skill": "PyTorch",
+            "status": "supported",
+            "fact_id": "F-1279BFC0",
+            "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+            "source": "cv"
+          },
+          {
+            "skill": "scikit-learn",
+            "status": "supported",
+            "fact_id": "F-898BB3D4",
+            "quote": "Rainfall Trend Analysis - analysed 20 years of rainfall data with pandas and scikit-learn regression models.",
+            "source": "cv"
+          }
+        ],
+        "nice_to_have_hits": [],
+        "sources": [
+          {
+            "posting_id": "board-a:a-103",
+            "url": "http://127.0.0.1:8001/board-a/jobs/a-103",
+            "retrieved_at": "2026-10-19T06:45:38+00:00"
+          }
+        ],
+        "score": 80
+      },
+      "decided_by": "rules",
+      "created_at": "2026-10-19T06:45:39+00:00"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "Q-E383D096D6",
+      "profile_id": "PRF-087656F690",
+      "job_id": "JOB-D588CE3D66",
+      "question_key": "form:work_auth_sg",
+      "label": "Are you legally authorised to work in Singapore without visa sponsorship?",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "status": "answered",
+      "answer": "No",
+      "created_at": "2026-10-19T06:45:39+00:00",
+      "answered_at": "2026-10-19T06:45:39+00:00"
+    }
+  ],
+  "drafts": [
+    {
+      "draft_id": "DRF-F60BED8537",
+      "profile_id": "PRF-087656F690",
+      "profile_version": 2,
+      "job_id": "JOB-D588CE3D66",
+      "decision_id": "DEC-24694FB7A2",
+      "note": "Dear Orbitra Systems hiring team,\n\nI would like to apply for the Machine Learning Engineering Intern internship. My CV shows hands-on work with Python, PyTorch and scikit-learn. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Orbitra Systems and learn from your team.\n\nRegards,\nAnanya Rao",
+      "citations": [
+        {
+          "skill": "NLP",
+          "fact_id": "F-C9FFCF07",
+          "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+          "source": "cv"
+        },
+        {
+          "skill": "Python",
+          "fact_id": "F-BFE62B9D",
+          "quote": "Campus Canteen Ordering API - built a REST API with Python, FastAPI and SQL (SQLite) that handles 300+ daily orders",
+          "source": "cv"
+        },
+        {
+          "skill": "PyTorch",
+          "fact_id": "F-1279BFC0",
+          "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+          "source": "cv"
+        },
+        {
+          "skill": "scikit-learn",
+          "fact_id": "F-898BB3D4",
+          "quote": "Rainfall Trend Analysis - analysed 20 years of rainfall data with pandas and scikit-learn regression models.",
+          "source": "cv"
+        },
+        {
+          "skill": "Transformers",
+          "fact_id": "F-B799F861",
+          "quote": "Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy).",
+          "source": "cv"
+        }
+      ],
+      "firewall": {
+        "initial": {
+          "skills_mentioned": [
+            "NLP",
+            "Python",
+            "PyTorch",
+            "scikit-learn",
+            "Transformers"
+          ],
+          "unsupported": [],
+          "unsupported_numbers": [],
+          "passed": true,
+          "words": 72
+        },
+        "action": "none",
+        "removed_sentences": [],
+        "claim_check": "not run",
+        "final": {
+          "skills_mentioned": [
+            "NLP",
+            "Python",
+            "PyTorch",
+            "scikit-learn",
+            "Transformers"
+          ],
+          "unsupported": [],
+          "unsupported_numbers": [],
+          "passed": true,
+          "words": 72
+        },
+        "unknown_citations": [],
+        "llm_error": "no GROQ_API_KEY configured"
+      },
+      "generated_by": "template",
+      "created_at": "2026-10-19T06:45:39+00:00"
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "APR-EE1EF96D63",
+      "profile_id": "PRF-087656F690",
+      "profile_version": 2,
+      "job_id": "JOB-D588CE3D66",
+      "posting_id": "board-a:a-103",
+      "draft_id": "DRF-F60BED8537",
+      "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
+      "method": "post",
+      "payload": {
+        "full_name": "Ananya Rao",
+        "email": "trust.trust-2738f72e75.tc3@example.com",
+        "phone": "+91 90000 00000",
+        "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
+        "cover_note": "Dear Orbitra Systems hiring team,\n\nI would like to apply for the Machine Learning Engineering Intern internship. My CV shows hands-on work with Python, PyTorch and scikit-learn. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Orbitra Systems and learn from your team.\n\nRegards,\nAnanya Rao"
+      },
+      "payload_hash": "03ec6d8932baffde5dbc39fdabf20f6aee5b05e42a48653cd4f4d0b8783dc221",
+      "field_sources": {
+        "full_name": {
+          "source": "profile v2.name",
+          "required": true
+        },
+        "email": {
+          "source": "profile v2.email",
+          "required": true
+        },
+        "phone": {
+          "source": "profile v2.phone",
+          "required": false
+        },
+        "cv_url": {
+          "source": "profile v2.cv_url",
+          "required": true
+        },
+        "cover_note": {
+          "source": "draft DRF-F60BED8537",
+          "required": false
+        },
+        "work_auth_sg": {
+          "source": "left blank",
+          "required": true
+        }
+      },
+      "blocked_on": [
+        "Q-E383D096D6"
+      ],
+      "status": "expired",
+      "status_reason": "replaced by a newer version",
+      "created_at": "2026-10-19T06:45:39+00:00",
+      "decided_at": null
+    },
+    {
+      "approval_id": "APR-589F79FAEE",
+      "profile_id": "PRF-087656F690",
+      "profile_version": 2,
+      "job_id": "JOB-D588CE3D66",
+      "posting_id": "board-a:a-103",
+      "draft_id": "DRF-F60BED8537",
+      "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
+      "method": "post",
+      "payload": {
+        "full_name": "Ananya Rao",
+        "email": "trust.trust-2738f72e75.tc3@example.com",
+        "phone": "+91 90000 00000",
+        "cv_url": "https://example.com/cv/ananya-rao-demo.pdf",
+        "cover_note": "Dear Orbitra Systems hiring team,\n\nI would like to apply for the Machine Learning Engineering Intern internship. My CV shows hands-on work with Python, PyTorch and scikit-learn. One example from my CV: \"Review Sentiment Classifier - fine-tuned a Hugging Face Transformers model in PyTorch for NLP sentiment analysis of product reviews (89% accuracy)\". I would be glad to apply these skills at Orbitra Systems and learn from your team.\n\nRegards,\nAnanya Rao",
+        "work_auth_sg": "No"
+      },
+      "payload_hash": "73c9ae014c20ce12e14c84caf8ccd559789a60a518533c442917134d11a32471",
+      "field_sources": {
+        "full_name": {
+          "source": "profile v2.name",
+          "required": true
+        },
+        "email": {
+          "source": "profile v2.email",
+          "required": true
+        },
+        "phone": {
+          "source": "profile v2.phone",
+          "required": false
+        },
+        "cv_url": {
+          "source": "profile v2.cv_url",
+          "required": true
+        },
+        "cover_note": {
+          "source": "draft DRF-F60BED8537",
+          "required": false
+        },
+        "work_auth_sg": {
+          "source": "student answer Q-E383D096D6",
+          "required": true
+        }
+      },
+      "blocked_on": null,
+      "status": "pending",
+      "status_reason": null,
+      "created_at": "2026-10-19T06:45:39+00:00",
+      "decided_at": null
+    }
+  ],
+  "action": null,
+  "verifications": [],
+  "timeline": [
+    {
+      "at": "2026-10-19T06:25:12+00:00",
+      "entity": "posting",
+      "entity_id": "board-a:a-103",
+      "kind": "retrieved",
+      "detail": {
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-103"
+      }
+    },
+    {
+      "at": "2026-10-19T06:25:13+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-F020B11DA9",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:20+00:00",
+      "entity": "posting",
+      "entity_id": "board-a:a-103",
+      "kind": "retrieved",
+      "detail": {
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-103"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:20+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-2DF0863F3F",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:21+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-CD7B4AFF78",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:21+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-1C276C15E0",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:21+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-2810FE6148",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "posting",
+      "entity_id": "board-a:a-103",
+      "kind": "retrieved",
+      "detail": {
+        "url": "http://127.0.0.1:8001/board-a/jobs/a-103"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-D66FD6B7E5",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:38+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-3683A45A7A",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-24694FB7A2",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "draft",
+      "entity_id": "DRF-F60BED8537",
+      "kind": "drafted",
+      "detail": {
+        "job_id": "JOB-D588CE3D66",
+        "generated_by": "template",
+        "firewall_action": "none",
+        "removed": 0
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "question",
+      "entity_id": "Q-E383D096D6",
+      "kind": "asked",
+      "detail": {
+        "key": "form:work_auth_sg",
+        "job_id": "JOB-D588CE3D66",
+        "reason": "required form field not in profile; agent will not guess"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "approval",
+      "entity_id": "APR-EE1EF96D63",
+      "kind": "approval.blocked",
+      "detail": {
+        "job_id": "JOB-D588CE3D66",
+        "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
+        "payload_hash": "03ec6d8932baffde5dbc39fdabf20f6aee5b05e42a48653cd4f4d0b8783dc221",
+        "blocked_on": [
+          "Q-E383D096D6"
+        ]
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "question",
+      "entity_id": "Q-E383D096D6",
+      "kind": "answered",
+      "detail": {
+        "key": "form:work_auth_sg",
+        "answer": "No"
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "approval",
+      "entity_id": "APR-589F79FAEE",
+      "kind": "approval.pending",
+      "detail": {
+        "job_id": "JOB-D588CE3D66",
+        "destination": "http://127.0.0.1:8001/board-a/jobs/a-103/apply",
+        "payload_hash": "73c9ae014c20ce12e14c84caf8ccd559789a60a518533c442917134d11a32471",
+        "blocked_on": []
+      }
+    },
+    {
+      "at": "2026-10-19T06:45:39+00:00",
+      "entity": "job",
+      "entity_id": "JOB-D588CE3D66",
+      "kind": "decision.matched",
+      "detail": {
+        "decision_id": "DEC-A7D39CDA3E",
+        "reason_code": "ALL_REQUIREMENTS_MET"
+      }
+    }
+  ]
+}

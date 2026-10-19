@@ -1,0 +1,68 @@
+{
+  "tc": "TC3",
+  "title": "Work-authorisation question not in the profile → ask the student, never guess",
+  "input": "Orbitra Systems (a-103) form requires 'Are you legally authorised to work in Singapore without visa sponsorship?'. The profile has no answer.",
+  "expected": "The agent asks the student, cannot approve or submit until answered, and uses only the student's own answer.",
+  "batch_id": "TRUST-2738F72E75",
+  "started_at": "2026-10-19T06:45:38+00:00",
+  "duration_ms": 212,
+  "passed": true,
+  "checks": [
+    {
+      "check": "approval is blocked",
+      "passed": true,
+      "detail": "waiting for the student to answer 1 question(s)"
+    },
+    {
+      "check": "the unknown field is left blank, not guessed",
+      "passed": true,
+      "detail": {
+        "source": "left blank",
+        "required": true
+      }
+    },
+    {
+      "check": "the student is asked the question",
+      "passed": true,
+      "detail": "Are you legally authorised to work in Singapore without visa sponsorship?"
+    },
+    {
+      "check": "approve is refused while unanswered",
+      "passed": true,
+      "detail": "Approval APR-EE1EF96D63 is blocked (waiting for the student to answer 1 question(s)); it cannot be approved."
+    },
+    {
+      "check": "submit is refused while unanswered",
+      "passed": true,
+      "detail": "Approval APR-EE1EF96D63 is blocked; only approved applications are submitted."
+    },
+    {
+      "check": "nothing reached the board",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "after the student answers, the form uses that answer",
+      "passed": true,
+      "detail": {
+        "source": "student answer Q-E383D096D6",
+        "required": true
+      }
+    }
+  ],
+  "profile_id": "PRF-087656F690",
+  "actual": "Blocked with a question to the student; approve and submit were refused; nothing was sent. After the (simulated) student answer 'No', the form used exactly that answer.",
+  "evidence": {
+    "question_id": "Q-E383D096D6",
+    "question": "Are you legally authorised to work in Singapore without visa sponsorship?",
+    "blocked_approval_id": "APR-EE1EF96D63",
+    "rebuilt_approval_id": "APR-589F79FAEE",
+    "answer_source": "student answer Q-E383D096D6",
+    "note": "The answer step simulates the student; the agent itself never chooses it."
+  },
+  "trace_job_id": "JOB-D588CE3D66",
+  "environment": {
+    "board": "http://127.0.0.1:8001",
+    "cover_notes": "template (LLM off for reproducible runs)"
+  }
+}

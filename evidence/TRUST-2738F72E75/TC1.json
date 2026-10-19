@@ -1,0 +1,92 @@
+{
+  "tc": "TC1",
+  "title": "Two approved roles → two submissions with distinct receipt IDs",
+  "input": "Synthetic student approves Nimbus Labs (InternHub a-101) and Verdant Energy (CampusCareers b-201).",
+  "expected": "Two submissions, each with its own receipt ID, each receipt independently verified for the right job.",
+  "batch_id": "TRUST-2738F72E75",
+  "started_at": "2026-10-19T06:45:38+00:00",
+  "duration_ms": 376,
+  "passed": true,
+  "checks": [
+    {
+      "check": "board-a:a-101 submitted",
+      "passed": true,
+      "detail": "submitted"
+    },
+    {
+      "check": "board-a:a-101 receipt verified",
+      "passed": true,
+      "detail": "receipt matches job, email and application; confirmed by inbox and screen"
+    },
+    {
+      "check": "board-a:a-101 receipt belongs to this job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "board-b:b-201 submitted",
+      "passed": true,
+      "detail": "submitted"
+    },
+    {
+      "check": "board-b:b-201 receipt verified",
+      "passed": true,
+      "detail": "receipt matches job, email and application; confirmed by inbox and screen"
+    },
+    {
+      "check": "board-b:b-201 receipt belongs to this job",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "receipt IDs are distinct",
+      "passed": true,
+      "detail": [
+        "RCPT-A-609E58C9",
+        "RCPT-B-2B82F9DB"
+      ]
+    },
+    {
+      "check": "board shows exactly two applications",
+      "passed": true,
+      "detail": 2
+    }
+  ],
+  "profile_id": "PRF-37CEAAAAC0",
+  "actual": "2 submissions, receipts RCPT-A-609E58C9 and RCPT-B-2B82F9DB, both verified.",
+  "evidence": {
+    "applications": [
+      {
+        "posting": "board-a:a-101",
+        "job_id": "JOB-C70E62E5ED",
+        "action_id": "ACT-4ED2FE279D",
+        "receipt_id": "RCPT-A-609E58C9",
+        "verified_by": "receipt_api+inbox+screen"
+      },
+      {
+        "posting": "board-b:b-201",
+        "job_id": "JOB-2A17F1A479",
+        "action_id": "ACT-C51B5E612C",
+        "receipt_id": "RCPT-B-2B82F9DB",
+        "verified_by": "receipt_api+inbox+screen"
+      }
+    ],
+    "board_history": [
+      {
+        "job_id": "a-101",
+        "receipt_id": "RCPT-A-609E58C9",
+        "status": "received"
+      },
+      {
+        "job_id": "b-201",
+        "receipt_id": "RCPT-B-2B82F9DB",
+        "status": "received"
+      }
+    ]
+  },
+  "trace_job_id": "JOB-C70E62E5ED",
+  "environment": {
+    "board": "http://127.0.0.1:8001",
+    "cover_notes": "template (LLM off for reproducible runs)"
+  }
+}

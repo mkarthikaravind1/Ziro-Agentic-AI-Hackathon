@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { BadgeCheck, CheckCircle2, ClipboardCheck, Search, ShieldCheck, UserRound, XCircle } from 'lucide-react'
+import { BadgeCheck, CheckCircle2, ClipboardCheck, FlaskConical, Search, ShieldCheck, UserRound, XCircle } from 'lucide-react'
 import { api } from './api.js'
 import { initials } from './format.js'
 import { useTheme } from './theme.js'
@@ -8,12 +8,14 @@ import ProfileTab from './tabs/ProfileTab.jsx'
 import MatchesTab from './tabs/MatchesTab.jsx'
 import ApproveTab from './tabs/ApproveTab.jsx'
 import ResultsTab from './tabs/ResultsTab.jsx'
+import TrustTab from './tabs/TrustTab.jsx'
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: UserRound },
   { id: 'matches', label: 'Matches', icon: Search },
   { id: 'approve', label: 'Approve', icon: ClipboardCheck },
   { id: 'results', label: 'Results', icon: BadgeCheck },
+  { id: 'trust', label: 'Trust', icon: FlaskConical },
 ]
 const STORE_KEY = 'proofapply.profileId'
 
@@ -36,7 +38,7 @@ function Brand() {
 function Stepper({ progress, tab }) {
   return (
     <div className="stepper" aria-label="Progress">
-      {TABS.map((t) => {
+      {TABS.filter((t) => t.id !== 'trust').map((t) => {
         const state = progress[t.id] ? 'done' : tab === t.id ? 'current' : ''
         return (
           <div key={t.id} className={`step ${state}`}>
@@ -111,7 +113,7 @@ export default function App() {
       {cls === 'navbtn'
         ? <t.icon size={21} aria-hidden="true" />
         : <span className={`num ${progress[t.id] && tab !== t.id ? 'done' : ''}`}>
-            {progress[t.id] && tab !== t.id ? <CheckCircle2 size={15} /> : i + 1}
+            {t.id === 'trust' ? <t.icon size={15} /> : progress[t.id] && tab !== t.id ? <CheckCircle2 size={15} /> : i + 1}
           </span>}
       <span>{t.label}</span>
       {badges[t.id] > 0 && <span className="count" aria-label={`${badges[t.id]} waiting`}>{badges[t.id]}</span>}
@@ -148,6 +150,7 @@ export default function App() {
         {tab === 'matches' && <MatchesTab {...ctx} />}
         {tab === 'approve' && <ApproveTab {...ctx} />}
         {tab === 'results' && <ResultsTab {...ctx} />}
+        {tab === 'trust' && <TrustTab {...ctx} />}
       </main>
 
       <nav className="bottomnav" role="tablist" aria-label="Sections">{nav('navbtn')}</nav>

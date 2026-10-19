@@ -173,6 +173,18 @@ CREATE TABLE IF NOT EXISTS verifications (
     checked_at      TEXT NOT NULL
 );
 
+-- Trust Challenge runs of the official test cases ---------------------------
+
+CREATE TABLE IF NOT EXISTS test_runs (
+    test_run_id TEXT PRIMARY KEY,
+    batch_id    TEXT NOT NULL,
+    tc          TEXT NOT NULL,
+    passed      INTEGER NOT NULL,
+    result      TEXT NOT NULL,                   -- JSON: input, expected, actual, checks, evidence
+    started_at  TEXT NOT NULL,
+    duration_ms INTEGER NOT NULL
+);
+
 -- Append-only trace ---------------------------------------------------------
 
 CREATE TABLE IF NOT EXISTS events (

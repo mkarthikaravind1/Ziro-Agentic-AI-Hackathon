@@ -57,4 +57,8 @@ export const api = {
   verifyAll: (profileId) => post('/verify', { profile_id: profileId }).then((r) => r.verifications),
   report: (profileId) => get('/report' + q({ profile_id: profileId })),
   trace: (jobId, profileId) => get(`/trace/${jobId}` + q({ profile_id: profileId })),
+
+  trustLatest: () => get('/trust').then((r) => r.tests),
+  trustRun: (tests) => post('/trust/run', { tests }),
+  trustMarkdown: () => fetch('/api/trust/summary.md').then((r) => r.text()),
 }
