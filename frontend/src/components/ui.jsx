@@ -1,35 +1,54 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { AlertTriangle, Check, CheckCircle2, HelpCircle, Info, Monitor, Moon, Sun, X, XCircle } from 'lucide-react'
 
-export const inr = (n) => (n == null ? '—' : `₹${Number(n).toLocaleString('en-IN')}`)
-
-export function when(iso) {
-  if (!iso) return ''
-  const d = new Date(iso)
-  return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit' })
+export function Pill({ tone = '', icon: Icon, children }) {
+  return <span className={`pill ${tone}`}>{Icon && <Icon size={13} strokeWidth={2.5} aria-hidden="true" />}{children}</span>
 }
 
-export const boardName = (postingId) =>
-  postingId?.startsWith('board-a') ? 'InternHub' : postingId?.startsWith('board-b') ? 'CampusCareers' : postingId
-
-export function Pill({ tone = '', children }) {
-  return <span className={`pill ${tone}`}>{children}</span>
-}
+const NOTICE_ICON = { bad: XCircle, ok: CheckCircle2, wait: AlertTriangle, info: Info }
 
 export function Notice({ tone = 'info', title, items, children }) {
   if (!title && !items?.length && !children) return null
+  const Icon = NOTICE_ICON[tone] || Info
   return (
     <div className={`notice ${tone}`} role={tone === 'bad' ? 'alert' : 'status'}>
-      {title && <strong>{title}</strong>}
-      {items?.length > 0 && <ul>{items.map((m, i) => <li key={i}>{m}</li>)}</ul>}
+      <Icon size={18} aria-hidden="true" />
+      <div>
+        {title && <strong>{title}</strong>}
+        {items?.length > 0 && <ul>{items.map((m, i) => <li key={i}>{m}</li>)}</ul>}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function Tick({ ok }) {
+  if (ok === true) return <span className="tick ok" aria-label="passed"><Check size={13} strokeWidth={3} /></span>
+  if (ok === false) return <span className="tick bad" aria-label="failed"><X size={13} strokeWidth={3} /></span>
+  return <span className="tick wait" aria-label="not decided"><HelpCircle size={13} strokeWidth={2.5} /></span>
+}
+
+export function PageHead({ icon: Icon, tone = '', title, lead, children }) {
+  return (
+    <div className="page-head">
+      {Icon && <span className={`icon-badge ${tone}`}><Icon size={22} aria-hidden="true" /></span>}
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <h2>{title}</h2>
+        {lead && <p className="lead">{lead}</p>}
+      </div>
       {children}
     </div>
   )
 }
 
-export function Mark({ ok }) {
-  if (ok === true) return <span className="mark-ok" aria-label="passed">✓</span>
-  if (ok === false) return <span className="mark-bad" aria-label="failed">✕</span>
-  return <span className="mark-wait" aria-label="unknown">?</span>
+export function Empty({ icon: Icon, title, children }) {
+  return (
+    <div className="empty">
+      {Icon && <Icon size={30} aria-hidden="true" />}
+      <b>{title}</b>
+      {children}
+    </div>
+  )
 }
 
 export function Sheet({ title, onClose, children }) {
@@ -45,10 +64,11 @@ export function Sheet({ title, onClose, children }) {
   return (
     <div className="sheet-backdrop" onClick={onClose}>
       <div className="sheet" role="dialog" aria-modal="true" aria-label={title} onClick={(e) => e.stopPropagation()}>
-        <div className="row">
-          <h2 style={{ margin: 0 }}>{title}</h2>
+        <div className="sheet-grip" aria-hidden="true" />
+        <div className="row" style={{ marginBottom: 6 }}>
+          <h2 style={{ fontSize: 20 }}>{title}</h2>
           <span className="spacer" />
-          <button className="btn" onClick={onClose}>Close</button>
+          <button className="btn" onClick={onClose} aria-label="Close"><X size={16} /> Close</button>
         </div>
         {children}
       </div>
@@ -58,36 +78,44 @@ export function Sheet({ title, onClose, children }) {
 
 export function Spinner({ label }) {
   return (
-    <span className="row small muted" role="status">
+    <span className="row small muted" role="status" style={{ fontWeight: 600 }}>
       <span className="spinner" aria-hidden="true" /> {label}
     </span>
   )
 }
 
-export const Icons = {
-  check: (
-    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3.5 8.5l3 3 6-6.5" />
-    </svg>
-  ),
-  profile: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-    </svg>
-  ),
-  search: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" />
-    </svg>
-  ),
-  approve: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="3.5" width="16" height="17" rx="2.5" /><path d="M8.5 12.5l2.5 2.5 4.5-5" />
-    </svg>
-  ),
-  results: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-      <path d="M5 20V11M12 20V5M19 20v-6" />
-    </svg>
-  ),
+export function Skeleton({ cards = 2 }) {
+  return Array.from({ length: cards }, (_, i) => (
+    <div key={i} className="skeleton" aria-hidden="true">
+      <i style={{ width: '45%', height: 16 }} /><i style={{ width: '70%' }} /><i style={{ width: '90%' }} /><i style={{ width: '35%' }} />
+    </div>
+  ))
+}
+
+const THEME_KEY = 'proofapply.theme'
+const MODES = [
+  { id: 'light', label: 'Light', icon: Sun },
+  { id: 'dark', label: 'Dark', icon: Moon },
+  { id: 'system', label: 'Auto', icon: Monitor },
+]
+
+export function ThemeSwitch({ compact = false }) {
+  const [mode, setMode] = useState(() => {
+    try { return localStorage.getItem(THEME_KEY) || 'system' } catch { return 'system' }
+  })
+  useEffect(() => {
+    const root = document.documentElement
+    if (mode === 'system') root.removeAttribute('data-theme')
+    else root.setAttribute('data-theme', mode)
+    try { mode === 'system' ? localStorage.removeItem(THEME_KEY) : localStorage.setItem(THEME_KEY, mode) } catch { /* storage unavailable */ }
+  }, [mode])
+  return (
+    <div className="seg" role="group" aria-label="Colour theme">
+      {MODES.map(({ id, label, icon: Icon }) => (
+        <button key={id} aria-pressed={mode === id} onClick={() => setMode(id)} title={`${label} theme`} aria-label={`${label} theme`}>
+          <Icon size={15} aria-hidden="true" />{!compact && label}
+        </button>
+      ))}
+    </div>
+  )
 }

@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
+import { BadgeCheck, CheckCircle2, ClipboardCheck, Search, ShieldCheck, UserRound, XCircle } from 'lucide-react'
 import { api } from './api.js'
-import { Icons } from './components/ui.jsx'
+import { initials } from './format.js'
+import { ThemeSwitch } from './components/ui.jsx'
 import ProfileTab from './tabs/ProfileTab.jsx'
 import MatchesTab from './tabs/MatchesTab.jsx'
 import ApproveTab from './tabs/ApproveTab.jsx'
 import ResultsTab from './tabs/ResultsTab.jsx'
 
 const TABS = [
-  { id: 'profile', label: 'Profile', icon: Icons.profile },
-  { id: 'matches', label: 'Matches', icon: Icons.search },
-  { id: 'approve', label: 'Approve', icon: Icons.approve },
-  { id: 'results', label: 'Results', icon: Icons.results },
+  { id: 'profile', label: 'Profile', icon: UserRound },
+  { id: 'matches', label: 'Matches', icon: Search },
+  { id: 'approve', label: 'Approve', icon: ClipboardCheck },
+  { id: 'results', label: 'Results', icon: BadgeCheck },
 ]
 const STORE_KEY = 'proofapply.profileId'
 
@@ -21,19 +23,45 @@ function writeStored(id) {
   try { id ? localStorage.setItem(STORE_KEY, id) : localStorage.removeItem(STORE_KEY) } catch { /* storage unavailable */ }
 }
 
+function Brand() {
+  return (
+    <div className="brand">
+      <span className="brand-mark"><ShieldCheck size={19} strokeWidth={2.4} aria-hidden="true" /></span>
+      <div>ProofApply<small>Internships, with proof</small></div>
+    </div>
+  )
+}
+
+function Stepper({ progress, tab }) {
+  return (
+    <div className="stepper" aria-label="Progress">
+      {TABS.map((t) => {
+        const state = progress[t.id] ? 'done' : tab === t.id ? 'current' : ''
+        return (
+          <div key={t.id} className={`step ${state}`}>
+            <div className="bar"><i /></div>
+            <span>{t.label}</span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
 export default function App() {
   const [profileId, setProfileId] = useState(readStored)
   const [profile, setProfile] = useState(null)
   const [tab, setTab] = useState('profile')
   const [jobs, setJobs] = useState([])
   const [badges, setBadges] = useState({})
+  const [progress, setProgress] = useState({})
   const [toasts, setToasts] = useState([])
   const [version, setVersion] = useState(0)
 
   const toast = useCallback((text, tone = '') => {
     const id = Math.random()
     setToasts((t) => [...t, { id, text, tone }])
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4500)
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 5000)
   }, [])
 
   const refresh = useCallback(() => setVersion((v) => v + 1), [])
@@ -54,52 +82,82 @@ export default function App() {
 
   useEffect(() => {
     api.jobs().then(setJobs).catch(() => {})
-    if (!profile?.confirmed) return
-    Promise.all([api.questions(profile.profile_id, 'open'), api.approvals(profile.profile_id)])
-      .then(([qs, aps]) => setBadges({
-        matches: qs.filter((x) => x.question_key.startsWith('skill:')).length,
-        approve: aps.filter((a) => a.status === 'pending' || a.status === 'blocked').length,
-      }))
+    if (!profile?.confirmed) {
+      setProgress({})
+      setBadges({})
+      return
+    }
+    Promise.all([api.questions(profile.profile_id, 'open'), api.approvals(profile.profile_id), api.report(profile.profile_id)])
+      .then(([qs, aps, rep]) => {
+        setBadges({
+          matches: qs.filter((x) => x.question_key.startsWith('skill:')).length,
+          approve: aps.filter((a) => a.status === 'pending' || a.status === 'blocked').length,
+        })
+        setProgress({
+          profile: true,
+          matches: rep.rows.length > 0,
+          approve: aps.some((a) => a.status === 'approved'),
+          results: rep.counts.applied > 0,
+        })
+      })
       .catch(() => {})
   }, [profile, version])
 
   const ctx = { profile, jobs, toast, refresh, go: setTab, version }
+  const nav = (cls) => TABS.map((t, i) => (
+    <button key={t.id} className={cls} role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
+      {cls === 'navbtn'
+        ? <t.icon size={21} aria-hidden="true" />
+        : <span className={`num ${progress[t.id] && tab !== t.id ? 'done' : ''}`}>
+            {progress[t.id] && tab !== t.id ? <CheckCircle2 size={15} /> : i + 1}
+          </span>}
+      <span>{t.label}</span>
+      {badges[t.id] > 0 && <span className="count" aria-label={`${badges[t.id]} waiting`}>{badges[t.id]}</span>}
+    </button>
+  ))
 
   return (
-    <>
-      <header className="topbar">
-        <div className="topbar-inner">
-          <div className="brand">
-            <span className="brand-mark" style={{ color: 'var(--brand-ink)' }}>{Icons.check}</span>
-            ProofApply
-          </div>
+    <div className="app">
+      <aside className="sidebar">
+        <Brand />
+        <nav className="sidenav" role="tablist" aria-label="Steps">{nav('')}</nav>
+        <div className="side-foot">
           {profile && (
-            <div className="who">
-              <strong>{profile.data.name}</strong>
-              {profile.confirmed ? `Profile v${profile.version} · cap ${profile.data.weekly_cap}/week` : 'Profile not confirmed'}
+            <div className="profile-mini">
+              <span className="avatar">{initials(profile.data.name)}</span>
+              <div className="who">
+                <strong>{profile.data.name}</strong>
+                {profile.confirmed ? `Profile v${profile.version} · ${profile.data.weekly_cap}/week` : 'Not confirmed yet'}
+              </div>
             </div>
           )}
+          <ThemeSwitch />
         </div>
+      </aside>
+
+      <header className="mobilebar">
+        <Brand />
+        <ThemeSwitch compact />
       </header>
-      <main className="shell">
-        <p className="tagline">Shows its evidence. Asks before it acts. Proves what happened.</p>
-        <nav className="tabs" role="tablist" aria-label="Sections">
-          {TABS.map((t) => (
-            <button key={t.id} className="tab" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}>
-              {t.icon}
-              <span>{t.label}</span>
-              {badges[t.id] > 0 && <span className="count" aria-label={`${badges[t.id]} waiting`}>{badges[t.id]}</span>}
-            </button>
-          ))}
-        </nav>
+
+      <main className="page">
+        <Stepper progress={progress} tab={tab} />
         {tab === 'profile' && <ProfileTab {...ctx} onProfile={adoptProfile} />}
         {tab === 'matches' && <MatchesTab {...ctx} />}
         {tab === 'approve' && <ApproveTab {...ctx} />}
         {tab === 'results' && <ResultsTab {...ctx} />}
       </main>
+
+      <nav className="bottomnav" role="tablist" aria-label="Sections">{nav('navbtn')}</nav>
+
       <div className="toast-area" aria-live="polite">
-        {toasts.map((t) => <div key={t.id} className={`toast ${t.tone}`}>{t.text}</div>)}
+        {toasts.map((t) => (
+          <div key={t.id} className={`toast ${t.tone}`}>
+            {t.tone === 'bad' ? <XCircle size={18} /> : <CheckCircle2 size={18} />}
+            <span>{t.text}</span>
+          </div>
+        ))}
       </div>
-    </>
+    </div>
   )
 }

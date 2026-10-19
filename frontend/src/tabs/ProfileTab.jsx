@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { FileUp, MapPin, Quote, ShieldCheck, Sparkles, UserRound, Wallet } from 'lucide-react'
 import { api } from '../api.js'
-import { Notice, Pill, Spinner, inr } from '../components/ui.jsx'
+import { inr, initials } from '../format.js'
+import { Notice, PageHead, Pill, Spinner } from '../components/ui.jsx'
 
 const CITY_SUGGESTIONS = ['Bengaluru', 'Hyderabad', 'Chennai', 'Mumbai', 'Pune', 'Delhi', 'Remote', 'Singapore']
 const DEMO_DEFAULTS = {
@@ -24,7 +26,13 @@ function formFromProfile(p) {
   }
 }
 
-export default function ProfileTab({ profile, onProfile, toast, refresh, go }) {
+const PROMISES = [
+  { icon: Quote, title: 'Shows its evidence', text: 'Every skill and decision links back to a line in your CV or the posting.' },
+  { icon: ShieldCheck, title: 'Asks before it acts', text: 'Nothing is sent until you approve the exact content.' },
+  { icon: Sparkles, title: 'Proves what happened', text: '“Applied” only after the board’s receipt is checked.' },
+]
+
+export default function ProfileTab({ profile, onProfile, refresh, toast, go }) {
   const [busy, setBusy] = useState('')
   const [errors, setErrors] = useState([])
   const [editing, setEditing] = useState(false)
@@ -46,17 +54,30 @@ export default function ProfileTab({ profile, onProfile, toast, refresh, go }) {
   if (!profile) {
     return (
       <section>
-        <h2>Start with your CV</h2>
-        <p className="lead">ProofApply reads your CV and only ever uses skills it can quote from it. You confirm everything before it is used.</p>
+        <div className="hero">
+          <h2>Internship applications you can trust</h2>
+          <p>Upload your CV once. ProofApply finds roles that really fit, writes honest cover notes and proves each application was received.</p>
+        </div>
+        <div className="promises">
+          {PROMISES.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="promise">
+              <span className="icon-badge" style={{ width: 34, height: 34, borderRadius: 11 }}><Icon size={17} aria-hidden="true" /></span>
+              <div><b>{title}</b><span className="muted">{text}</span></div>
+            </div>
+          ))}
+        </div>
         <div className="card stack">
           <input ref={fileRef} type="file" accept="application/pdf" className="sr-only" id="cv-file"
             onChange={(e) => e.target.files[0] && start(() => api.uploadCv(e.target.files[0]), 'Reading your CV…')} />
-          <button className="btn primary block" disabled={!!busy} onClick={() => fileRef.current.click()}>Upload CV (PDF)</button>
-          <button className="btn block" disabled={!!busy}
-            onClick={() => start(api.demoProfile, 'Loading the demo CV…')}>Use the demo CV (synthetic student)</button>
+          <button className="btn primary lg block" disabled={!!busy} onClick={() => fileRef.current.click()}>
+            <FileUp size={18} aria-hidden="true" /> Upload your CV (PDF)
+          </button>
+          <button className="btn lg block" disabled={!!busy} onClick={() => start(api.demoProfile, 'Loading the demo CV…')}>
+            <UserRound size={18} aria-hidden="true" /> Try the demo student
+          </button>
           {busy && <Spinner label={busy} />}
           <Notice tone="bad" items={errors} />
-          <p className="small muted">Demo data only. The demo CV belongs to a fictional student, Ananya Rao.</p>
+          <p className="small muted" style={{ textAlign: 'center' }}>Demo data only. The demo CV belongs to a fictional student, Ananya Rao.</p>
         </div>
       </section>
     )
@@ -66,26 +87,34 @@ export default function ProfileTab({ profile, onProfile, toast, refresh, go }) {
     const d = profile.data
     return (
       <section>
-        <h2>Your profile <Pill tone="ok">Confirmed · v{profile.version}</Pill></h2>
+        <PageHead icon={UserRound} title="Your profile" lead="This confirmed version is what the agent uses for matching and cover notes.">
+          <Pill tone="ok">v{profile.version} confirmed</Pill>
+        </PageHead>
         <div className="card">
+          <div className="row" style={{ gap: 12 }}>
+            <span className="avatar" style={{ width: 52, height: 52, fontSize: 18, borderRadius: 16 }}>{initials(d.name)}</span>
+            <div>
+              <div className="card-title">{d.name}</div>
+              <div className="card-sub">{d.email} · {d.phone}</div>
+            </div>
+          </div>
+          <hr className="divider" />
           <dl className="kv">
-            <dt>Name</dt><dd>{d.name}</dd>
-            <dt>Email</dt><dd>{d.email}</dd>
-            <dt>CV</dt><dd><a href={d.cv_url} target="_blank" rel="noreferrer">{d.cv_filename}</a></dd>
-            <dt>Locations</dt><dd>{d.locations.join(', ')}</dd>
-            <dt>Stipend floor</dt><dd>{inr(d.stipend_floor)} / month</dd>
+            <dt><MapPin size={14} style={{ verticalAlign: -2 }} /> Locations</dt><dd>{d.locations.join(', ')}</dd>
+            <dt><Wallet size={14} style={{ verticalAlign: -2 }} /> Stipend floor</dt><dd>{inr(d.stipend_floor)} per month</dd>
             <dt>Weekly cap</dt><dd>{d.weekly_cap} applications</dd>
+            <dt>CV</dt><dd><a href={d.cv_url} target="_blank" rel="noreferrer">{d.cv_filename}</a></dd>
             <dt>Profile ID</dt><dd className="mono">{profile.profile_id}</dd>
           </dl>
-          <div className="row" style={{ marginTop: 6 }}>
-            {d.skills.map((s) => <Pill key={s}>{s}</Pill>)}
+          <div className="row" style={{ marginTop: 10 }}>
+            {d.skills.map((s) => <Pill key={s} tone="brand">{s}</Pill>)}
           </div>
           {Object.keys(profile.answers).length > 0 && (
-            <details style={{ marginTop: 8 }}>
+            <details style={{ marginTop: 10 }}>
               <summary>Answers you gave the agent ({Object.keys(profile.answers).length})</summary>
               <dl className="kv">
                 {Object.entries(profile.answers).map(([k, a]) => [
-                  <dt key={k + 'k'}>{k.replace(/^(skill|form):/, '')}</dt>, <dd key={k + 'v'}>{a.answer}</dd>,
+                  <dt key={k + 'k'}>{k.replace(/^(skill|form):/, '').replace(/_/g, ' ')}</dt>, <dd key={k + 'v'}>{a.answer}</dd>,
                 ])}
               </dl>
             </details>
@@ -109,12 +138,15 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
   const [city, setCity] = useState('')
   const [errors, setErrors] = useState([])
   const [saving, setSaving] = useState(false)
+  const [showQuote, setShowQuote] = useState(null)
   useEffect(() => setForm(formFromProfile(profile)), [profile])
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }))
   const toggle = (k, v) => set(k, form[k].includes(v) ? form[k].filter((x) => x !== v) : [...form[k], v])
   const cvSkills = profile.cv_facts.filter((f) => f.kind === 'skill' && f.source === 'cv')
   const cities = [...new Set([...CITY_SUGGESTIONS, ...form.locations])]
+  const selected = form.skills.filter((s) => cvSkills.some((f) => f.value === s))
+  const quoted = cvSkills.find((f) => f.value === showQuote)
 
   const submit = async (e) => {
     e.preventDefault()
@@ -123,7 +155,7 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
     try {
       const p = await api.confirmProfile(profile.profile_id, {
         name: form.name, email: form.email, phone: form.phone, cv_url: form.cv_url,
-        skills: form.skills.filter((s) => cvSkills.some((f) => f.value === s)),
+        skills: selected,
         extra_skills: form.extra.split(',').map((s) => s.trim()).filter(Boolean),
         locations: form.locations,
         stipend_floor: form.stipend_floor === '' ? null : Number(form.stipend_floor),
@@ -131,7 +163,7 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
       })
       onProfile(p)
       refresh()
-      toast(`Profile confirmed (version ${p.version}).`)
+      toast(`Profile confirmed (version ${p.version})`)
       done()
     } catch (err) {
       setErrors(err.messages || [String(err)])
@@ -142,39 +174,33 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
 
   return (
     <form onSubmit={submit}>
-      <h2>Check what we read from your CV</h2>
-      <p className="lead">Only skills you keep selected here are used in matching and cover notes. Tap “Where is this from?” to see each quote.</p>
+      <PageHead icon={FileUp} title="Check what we read" lead="Only skills you keep selected are used. Tapping a skill keeps or drops it and shows the CV line it came from." />
 
-      <div className="card stack">
+      <h3>About you</h3>
+      <div className="card">
         <div className="grid-2">
           <label className="field">Name<input value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
           <label className="field">Email<input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
           <label className="field">Phone<input value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
           <label className="field">Link to your approved CV<input type="url" value={form.cv_url}
-            placeholder="https://…" onChange={(e) => set('cv_url', e.target.value)} /></label>
+            placeholder="https://drive.google.com/…" onChange={(e) => set('cv_url', e.target.value)} /></label>
         </div>
       </div>
 
-      <h3>Skills found in your CV ({form.skills.filter((s) => cvSkills.some((f) => f.value === s)).length}/{cvSkills.length})</h3>
+      <h3>Skills found in your CV <span className="n">{selected.length}/{cvSkills.length}</span></h3>
       <div className="card">
         <div className="row">
           {cvSkills.map((f) => (
             <button type="button" key={f.fact_id} className="chip" aria-pressed={form.skills.includes(f.value)}
-              onClick={() => toggle('skills', f.value)}>{f.value}</button>
+              onClick={() => { toggle('skills', f.value); setShowQuote(f.value) }}>{f.value}</button>
           ))}
         </div>
-        <details style={{ marginTop: 10 }}>
-          <summary>Where is this from?</summary>
-          {cvSkills.map((f) => (
-            <div key={f.fact_id} className="small" style={{ margin: '6px 0' }}>
-              <strong>{f.value}</strong> <span className="muted">· {f.section.toLowerCase()}</span>
-              <div className="quote">“{f.quote}”</div>
-            </div>
-          ))}
-        </details>
-        <label className="field" style={{ marginTop: 10 }}>
-          Skills you have that are not in your CV (comma separated; marked as declared by you)
-          <input value={form.extra} placeholder="e.g. Terraform" onChange={(e) => set('extra', e.target.value)} />
+        {quoted
+          ? <div className="quote"><strong>{quoted.value}</strong> · from your {quoted.section.toLowerCase()} section: “{quoted.quote}”</div>
+          : <p className="small muted" style={{ marginTop: 10 }}>Every chip is backed by a quote from your CV.</p>}
+        <label className="field" style={{ marginTop: 12 }}>
+          Skills you have that are not in your CV (comma separated, marked as declared by you)
+          <input value={form.extra} placeholder="Terraform, Figma" onChange={(e) => set('extra', e.target.value)} />
         </label>
       </div>
 
@@ -183,13 +209,13 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
         <div className="row">
           {cities.map((c) => (
             <button type="button" key={c} className="chip" aria-pressed={form.locations.includes(c)}
-              onClick={() => toggle('locations', c)}>{c}</button>
+              onClick={() => toggle('locations', c)}><MapPin size={13} aria-hidden="true" />{c}</button>
           ))}
         </div>
         <div className="row">
-          <input aria-label="Add a city" placeholder="Add a city" value={city} onChange={(e) => setCity(e.target.value)}
-            style={{ flex: 1, minWidth: 0, border: '1px solid var(--line)', borderRadius: 10, padding: '8px 10px', background: 'var(--surface)' }} />
-          <button type="button" className="btn" disabled={!city.trim()}
+          <input className="input" aria-label="Add a city" placeholder="Add another city" value={city}
+            onChange={(e) => setCity(e.target.value)} style={{ flex: 1, minWidth: 0 }} />
+          <button type="button" className="btn soft" disabled={!city.trim()}
             onClick={() => { set('locations', [...new Set([...form.locations, city.trim()])]); setCity('') }}>Add</button>
         </div>
         <div className="grid-2">
@@ -202,8 +228,8 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
         </div>
       </div>
 
-      <Notice tone="bad" title={errors.length ? 'Please fix these:' : null} items={errors} />
-      <button className="btn primary block" disabled={saving} type="submit">
+      <Notice tone="bad" title={errors.length ? 'Fix these to continue' : null} items={errors} />
+      <button className="btn primary lg block" disabled={saving} type="submit" style={{ marginTop: 8 }}>
         {saving ? 'Saving…' : 'Confirm profile'}
       </button>
     </form>

@@ -1,36 +1,68 @@
 import { useCallback, useEffect, useState } from 'react'
+import { AlertTriangle, BadgeCheck, CheckCircle2, Clock3, Download, FileSearch, Hourglass, RefreshCw, Route, SkipForward, Stamp } from 'lucide-react'
 import { api } from '../api.js'
-import { Mark, Notice, Pill, Sheet, Spinner, boardName, when } from '../components/ui.jsx'
+import { boardName, clock, when } from '../format.js'
+import { Empty, Notice, PageHead, Pill, Sheet, Skeleton, Spinner, Tick } from '../components/ui.jsx'
 
 const TONE = { applied: 'ok', awaiting: 'wait', attention: 'bad', skipped: '' }
-const STAT_LABEL = { applied: 'Applied & verified', awaiting: 'Waiting for you', attention: 'Needs attention', skipped: 'Skipped' }
+const STATS = [
+  { id: 'applied', label: 'Applied and verified', icon: BadgeCheck, tone: 'ok' },
+  { id: 'awaiting', label: 'Waiting for you', icon: Hourglass, tone: 'wait' },
+  { id: 'attention', label: 'Needs attention', icon: AlertTriangle, tone: 'bad' },
+  { id: 'skipped', label: 'Skipped', icon: SkipForward, tone: 'neutral' },
+]
 
 function Row({ row, onTrace, onAction, busy }) {
   const otp = row.status.startsWith('Waiting for you: enter the OTP')
   const recheck = row.bucket === 'attention' && row.action_id
   return (
-    <article className={`card accent-${TONE[row.bucket] || 'bad'}`} style={row.bucket === 'skipped' ? { borderLeftColor: 'var(--line)' } : undefined}>
+    <article className={`card ${row.bucket === 'skipped' ? 'flat' : `accent-${TONE[row.bucket] || 'bad'}`}`}>
       <div className="card-head">
-        <div>
+        <div style={{ minWidth: 0 }}>
           <div className="card-title">{row.title}</div>
           <div className="card-sub">{row.company} · {row.sources.map(boardName).join(' + ')}</div>
         </div>
         <Pill tone={TONE[row.bucket]}>{row.status}</Pill>
       </div>
-      {row.receipt_id && <p>Receipt <strong className="mono">{row.receipt_id}</strong></p>}
-      <p className="small">{row.reason}</p>
+      {row.receipt_id && (
+        <div className="ticket">
+          <span className="seal"><Stamp size={19} aria-hidden="true" /></span>
+          <div style={{ minWidth: 0 }}>
+            <small>Receipt verified</small>
+            <div className="rcpt">{row.receipt_id}</div>
+          </div>
+        </div>
+      )}
+      <p className="small muted">{row.reason}</p>
       <div className="row">
-        <button className="btn ghost" onClick={() => onTrace(row)}>Show full trace</button>
-        {otp && <button className="btn" disabled={busy} onClick={() => onAction(row, 'reconcile')}>I’ve entered the code</button>}
-        {recheck && <button className="btn" disabled={busy} onClick={() => onAction(row, row.status.startsWith('Submitted') ? 'verify' : 'reconcile')}>Check again</button>}
+        <button className="btn ghost" onClick={() => onTrace(row)}><Route size={16} aria-hidden="true" /> Full trace</button>
+        {otp && <button className="btn soft" disabled={busy} onClick={() => onAction(row, 'reconcile')}>I’ve entered the code</button>}
+        {recheck && (
+          <button className="btn soft" disabled={busy} onClick={() => onAction(row, row.status.startsWith('Submitted') ? 'verify' : 'reconcile')}>
+            <RefreshCw size={15} aria-hidden="true" /> Check again
+          </button>
+        )}
       </div>
     </article>
+  )
+}
+
+function Step({ n, ok, title, children }) {
+  return (
+    <div className="trace-step">
+      <span className={`dot ${ok ? 'ok' : ''}`}>{ok ? <CheckCircle2 size={17} /> : n}</span>
+      <div style={{ minWidth: 0 }}>
+        <h4>{title}</h4>
+        {children}
+      </div>
+    </div>
   )
 }
 
 function Trace({ data }) {
   const { job, decisions, drafts, approvals, action, verifications, timeline } = data
   const decision = decisions.at(-1)
+  const draft = drafts.at(-1)
   const approval = approvals.at(-1)
   const verification = verifications.at(-1)
   const download = () => {
@@ -41,81 +73,80 @@ function Trace({ data }) {
   }
   return (
     <>
-      <p className="small muted">Profile {data.profile.profile_id} v{data.profile.version} · CV sha256 {data.profile.cv_sha256.slice(0, 12)}…</p>
+      <p className="small muted">Profile <span className="mono">{data.profile.profile_id}</span> v{data.profile.version} · CV fingerprint <span className="mono">{data.profile.cv_sha256.slice(0, 12)}</span></p>
 
-      <h3>1 · Where the posting came from</h3>
-      {job.postings.map((p) => (
-        <div key={p.posting_id} className="small" style={{ margin: '4px 0' }}>
-          <Pill tone="info">{boardName(p.posting_id)}</Pill> <a href={p.url} target="_blank" rel="noreferrer">{p.url}</a>
-          <div className="muted">read {when(p.retrieved_at)} · {p.role}{p.role === 'duplicate' ? ' (merged, not applied separately)' : ''}</div>
-        </div>
-      ))}
-      {job.postings.length > 1 && <div className="quote">{job.postings[0].reason}</div>}
+      <Step n={1} ok title="Where the posting came from">
+        {job.postings.map((p) => (
+          <div key={p.posting_id} className="small" style={{ margin: '4px 0' }}>
+            <Pill tone="info">{boardName(p.posting_id)}</Pill> <a href={p.url} target="_blank" rel="noreferrer" className="mono">{p.url.replace(/^https?:\/\//, '')}</a>
+            <div className="muted">read {when(p.retrieved_at)} · {p.role === 'duplicate' ? 'duplicate, merged and not applied separately' : 'primary'}</div>
+          </div>
+        ))}
+        {job.postings.length > 1 && <div className="quote">{job.postings[0].reason}</div>}
+      </Step>
 
       {decision && (
-        <>
-          <h3>2 · Decision</h3>
-          <p><Pill tone={decision.outcome === 'matched' ? 'ok' : decision.outcome === 'uncertain' ? 'wait' : 'bad'}>{decision.outcome}</Pill> {decision.reason}</p>
-          <ul className="checks">
-            {decision.evidence.checks.map((c) => <li key={c.check}><Mark ok={c.passed} /><div>{c.check}</div></li>)}
-          </ul>
-        </>
+        <Step n={2} ok={decision.outcome === 'matched'} title="Decision">
+          <p className="small"><Pill tone={decision.outcome === 'matched' ? 'ok' : decision.outcome === 'uncertain' ? 'wait' : 'bad'}>{decision.outcome}</Pill> {decision.reason}</p>
+          <ul className="checks">{decision.evidence.checks.map((c) => <li key={c.check}><Tick ok={c.passed} /><div className="small">{c.check}</div></li>)}</ul>
+        </Step>
       )}
 
-      {drafts.at(-1) && (
-        <>
-          <h3>3 · Cover note and Truth Firewall</h3>
+      {draft && (
+        <Step n={3} ok={draft.firewall.final.passed} title="Cover note and Truth Firewall">
           <p className="small">
-            {drafts.at(-1).generated_by} · firewall <strong>{drafts.at(-1).firewall.final.passed ? 'passed' : 'failed'}</strong>
-            {' '}· {drafts.at(-1).firewall.removed_sentences.length} sentence(s) removed · skills cited: {drafts.at(-1).citations.map((c) => c.skill).join(', ')}
+            {draft.generated_by.replace('llm:', 'Drafted by ')} · firewall {draft.firewall.final.passed ? 'passed' : 'failed'}
+            {' '}· {draft.firewall.removed_sentences.length} sentence(s) removed · cites {draft.citations.map((c) => c.skill).join(', ')}
           </p>
-        </>
+        </Step>
       )}
 
       {approval && (
-        <>
-          <h3>4 · Approval</h3>
-          <dl className="kv">
-            <dt>Status</dt><dd>{approval.status} {approval.decided_at && `· ${when(approval.decided_at)}`}</dd>
-            <dt>Destination</dt><dd className="mono">{approval.destination}</dd>
+        <Step n={4} ok={approval.status === 'approved'} title="Your approval">
+          <dl className="kv small">
+            <dt>Status</dt><dd>{approval.status}{approval.decided_at && ` · ${when(approval.decided_at)}`}</dd>
+            <dt>Sent to</dt><dd className="mono">{approval.destination}</dd>
             <dt>Fingerprint</dt><dd className="mono">{approval.payload_hash}</dd>
           </dl>
-        </>
+        </Step>
       )}
 
       {action && (
-        <>
-          <h3>5 · Submission</h3>
-          <dl className="kv">
+        <Step n={5} ok={action.state === 'submitted'} title="Submission">
+          <dl className="kv small">
             <dt>State</dt><dd>{action.state} · {action.attempts} attempt(s)</dd>
-            <dt>Idempotency key</dt><dd className="mono">{action.idempotency_key}</dd>
-            {action.board_application_id && <><dt>Board application</dt><dd className="mono">{action.board_application_id}</dd></>}
+            <dt>Once-only key</dt><dd className="mono">{action.idempotency_key}</dd>
+            {action.board_application_id && <><dt>Board ID</dt><dd className="mono">{action.board_application_id}</dd></>}
           </dl>
-          <ul className="checks">
+          <div className="row small">
             {(action.detail.log || []).map((e, i) => (
-              <li key={i}><span className="muted">•</span><div><strong>{e.event}</strong>{e.result && ` → ${e.result}`}{e.reason && ` — ${e.reason}`} <span className="small muted">{when(e.at)}</span></div></li>
+              <Pill key={i} tone={e.event.includes('timeout') ? 'wait' : e.event.includes('reconciled') || e.event.includes('submitted') ? 'ok' : ''}>
+                {e.event.replace('action.', '').replace('history.checked', `history: ${e.result}`)}
+              </Pill>
             ))}
-          </ul>
-        </>
+          </div>
+        </Step>
       )}
 
       {verification && (
-        <>
-          <h3>6 · Independent verification</h3>
-          <p><Pill tone={verification.state === 'verified' ? 'ok' : verification.state === 'failed' ? 'bad' : 'wait'}>{verification.state}</Pill>
-            {verification.receipt_id && <> <strong className="mono">{verification.receipt_id}</strong></>} {verification.method && `via ${verification.method.replaceAll('_', ' ')}`}</p>
-          <p className="small">{verification.evidence.reason}</p>
+        <Step n={6} ok={verification.state === 'verified'} title="Independent verification">
+          <p className="small">
+            <Pill tone={verification.state === 'verified' ? 'ok' : verification.state === 'failed' ? 'bad' : 'wait'}>{verification.state}</Pill>
+            {verification.receipt_id && <> <strong className="mono">{verification.receipt_id}</strong></>}
+            {verification.method && ` via ${verification.method.replaceAll('_', ' ')}`}
+          </p>
+          <p className="small muted">{verification.evidence.reason}</p>
           {verification.evidence.inbox?.subject && <div className="quote">Email: “{verification.evidence.inbox.subject}” · {when(verification.evidence.inbox.sent_at)}</div>}
-        </>
+        </Step>
       )}
 
-      <h3>Timeline ({timeline.length} events)</h3>
+      <h3><Clock3 size={15} /> Event log <span className="n">{timeline.length}</span></h3>
       <ol className="timeline">
         {timeline.map((e, i) => (
-          <li key={i}><span className="when">{when(e.at)}</span> <strong>{e.kind}</strong> <span className="muted small">{e.entity} {e.entity_id}</span></li>
+          <li key={i}><span className="when">{clock(e.at)}</span><span><strong>{e.kind}</strong> <span className="muted small">{e.entity_id}</span></span></li>
         ))}
       </ol>
-      <button className="btn block" style={{ marginTop: 12 }} onClick={download}>Download trace (JSON)</button>
+      <button className="btn block" style={{ marginTop: 14 }} onClick={download}><Download size={16} aria-hidden="true" /> Download trace (JSON)</button>
     </>
   )
 }
@@ -129,8 +160,7 @@ export default function ResultsTab({ profile, toast, refresh, go, version }) {
   const load = useCallback(async () => { if (pid) setReport(await api.report(pid)) }, [pid])
   useEffect(() => { load().catch(() => {}) }, [load, version])
 
-  if (!pid) return <div className="empty">Confirm your profile first.</div>
-  if (!report) return <div className="card"><Spinner label="Loading results…" /></div>
+  if (!pid) return <Empty icon={BadgeCheck} title="Confirm your profile first" />
 
   const openTrace = async (row) => {
     setTrace({ row, data: null })
@@ -160,7 +190,7 @@ export default function ResultsTab({ profile, toast, refresh, go, version }) {
     setBusy('all')
     try {
       const vs = await api.verifyAll(pid)
-      toast(`${vs.filter((v) => v.state === 'verified').length} of ${vs.length} submitted applications verified.`)
+      toast(`${vs.filter((v) => v.state === 'verified').length} of ${vs.length} submitted applications verified`)
     } catch (e) {
       toast(e.message, 'bad')
     } finally {
@@ -169,34 +199,42 @@ export default function ResultsTab({ profile, toast, refresh, go, version }) {
     }
   }
 
-  const buckets = ['applied', 'awaiting', 'attention', 'skipped']
   return (
     <section>
-      <h2>Results</h2>
-      <p className="lead">“Applied” only appears after the board’s receipt is checked separately from sending. Failed and pending items stay visible.</p>
-      <div className="stats">
-        {buckets.map((b) => <div key={b} className="stat"><b>{report.counts[b]}</b><span>{STAT_LABEL[b]}</span></div>)}
-      </div>
-      <div className="row small muted">
-        Weekly cap: {report.cap_used} of {report.weekly_cap} used
-        <span className="spacer" />
-        <button className="btn" disabled={!!busy} onClick={verifyAll}>Re-check receipts</button>
-      </div>
-      {busy === 'all' && <Spinner label="Checking receipts with the board…" />}
-      {report.counts.awaiting > 0 && (
-        <Notice tone="wait">Some items wait for you. <button className="btn ghost" onClick={() => go('approve')}>Open approvals</button></Notice>
+      <PageHead icon={BadgeCheck} tone="ok" title="Results" lead="“Applied” appears only after the board’s receipt is checked, separately from sending. Failed and pending items stay visible." />
+      {!report ? <Skeleton cards={3} /> : (
+        <>
+          <div className="stats">
+            {STATS.map(({ id, label, icon: Icon, tone }) => (
+              <div key={id} className={`stat ${tone}`}>
+                <span className="ico"><Icon size={17} aria-hidden="true" /></span>
+                <b>{report.counts[id]}</b><span>{label}</span>
+              </div>
+            ))}
+          </div>
+          <div className="row small muted">
+            <span>Weekly cap: <strong style={{ color: 'var(--ink)' }}>{report.cap_used} of {report.weekly_cap}</strong> used</span>
+            <span className="spacer" />
+            <button className="btn soft" disabled={!!busy} onClick={verifyAll}><RefreshCw size={15} aria-hidden="true" /> Re-check receipts</button>
+          </div>
+          {busy === 'all' && <Spinner label="Checking receipts with the board…" />}
+          {report.counts.awaiting > 0 && (
+            <Notice tone="wait">{report.counts.awaiting} item{report.counts.awaiting > 1 ? 's wait' : ' waits'} for you. <button className="btn ghost" onClick={() => go('approve')}>Open approvals</button></Notice>
+          )}
+          {['applied', 'awaiting', 'attention', 'skipped'].map((b) => {
+            const rows = report.rows.filter((r) => r.bucket === b)
+            if (!rows.length) return null
+            const list = rows.map((r) => <Row key={r.job_id} row={r} onTrace={openTrace} onAction={onAction} busy={!!busy} />)
+            return b === 'skipped'
+              ? <details key={b} style={{ marginTop: 22 }}><summary>{report.titles[b]} ({rows.length})</summary>{list}</details>
+              : <div key={b}><h3>{report.titles[b]} <span className="n">{rows.length}</span></h3>{list}</div>
+          })}
+          {report.rows.length === 0 && <Empty icon={FileSearch} title="No results yet"><p>Find matches and approve an application first.</p></Empty>}
+        </>
       )}
-      {buckets.map((b) => {
-        const rows = report.rows.filter((r) => r.bucket === b)
-        if (!rows.length) return null
-        const list = rows.map((r) => <Row key={r.job_id} row={r} onTrace={openTrace} onAction={onAction} busy={!!busy} />)
-        return b === 'skipped'
-          ? <details key={b} style={{ marginTop: 16 }}><summary>{report.titles[b]} ({rows.length})</summary>{list}</details>
-          : <div key={b}><h3>{report.titles[b]} ({rows.length})</h3>{list}</div>
-      })}
       {trace && (
-        <Sheet title={`Trace · ${trace.row.title}`} onClose={() => setTrace(null)}>
-          {trace.data ? <Trace data={trace.data} /> : <Spinner label="Loading trace…" />}
+        <Sheet title={trace.row.title} onClose={() => setTrace(null)}>
+          {trace.data ? <Trace data={trace.data} /> : <Skeleton cards={2} />}
         </Sheet>
       )}
     </section>
