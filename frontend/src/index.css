@@ -290,6 +290,7 @@ label.field input, textarea, .input {
 }
 label.field input:focus, textarea:focus, .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft); }
 textarea { min-height: 200px; line-height: 1.6; resize: vertical; }
+label.field input[readonly] { background: var(--surface-2); color: var(--muted); }
 .grid-2 { display: grid; gap: 12px; }
 @media (min-width: 560px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
 

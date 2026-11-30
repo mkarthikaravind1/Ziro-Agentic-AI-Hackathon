@@ -133,11 +133,11 @@ export default function ProfileTab({ profile, onProfile, refresh, toast, go }) {
     )
   }
 
-  return <ConfirmForm profile={profile} onProfile={onProfile} toast={toast} refresh={refresh}
+  return <ConfirmForm demoOnly={demoOnly} profile={profile} onProfile={onProfile} toast={toast} refresh={refresh}
     done={() => { setEditing(false); go('matches') }} />
 }
 
-function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
+function ConfirmForm({ demoOnly, profile, onProfile, toast, refresh, done }) {
   const [form, setForm] = useState(() => formFromProfile(profile))
   const [city, setCity] = useState('')
   const [errors, setErrors] = useState([])
@@ -181,12 +181,13 @@ function ConfirmForm({ profile, onProfile, toast, refresh, done }) {
       <PageHead icon={FileUp} title="Check what we read" lead="Only skills you keep selected are used. Tapping a skill keeps or drops it and shows the CV line it came from." />
 
       <h3>About you</h3>
+      {demoOnly && <p className="small muted">Public demo: these details are fixed to the fictional student.</p>}
       <div className="card">
         <div className="grid-2">
-          <label className="field">Name<input value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
-          <label className="field">Email<input type="email" value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
-          <label className="field">Phone<input value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
-          <label className="field">Link to your approved CV<input type="url" value={form.cv_url}
+          <label className="field">Name<input readOnly={demoOnly} value={form.name} onChange={(e) => set('name', e.target.value)} /></label>
+          <label className="field">Email<input readOnly={demoOnly} type="email" value={form.email} onChange={(e) => set('email', e.target.value)} /></label>
+          <label className="field">Phone<input readOnly={demoOnly} value={form.phone} onChange={(e) => set('phone', e.target.value)} /></label>
+          <label className="field">Link to your approved CV<input readOnly={demoOnly} type="url" value={form.cv_url}
             placeholder="https://drive.google.com/…" onChange={(e) => set('cv_url', e.target.value)} /></label>
         </div>
       </div>

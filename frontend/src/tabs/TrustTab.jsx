@@ -135,7 +135,7 @@ export default function TrustTab({ toast }) {
         </button>
       </div>
       {running.length > 1 && <div className="card"><Spinner label="Running all four test cases. TC4 deliberately waits for a slow board, about 10 seconds." /></div>}
-      {allPassed && <Notice tone="ok" title="All four official test cases pass">Every result above comes from a real run, with IDs you can trace.</Notice>}
+      {allPassed && !running.length && <Notice tone="ok" title="All four official test cases pass">Every result above comes from a real run, with IDs you can trace.</Notice>}
       <Notice tone="bad">{error}</Notice>
 
       {tests === null ? <Skeleton cards={4} /> : tests.map((t) => (

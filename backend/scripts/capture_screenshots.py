@@ -79,6 +79,8 @@ def main() -> None:
 
         nav("Trust")
         page.get_by_role("button", name="Run all four").click()
+        page.wait_for_timeout(1000)
+        page.locator("button:not([disabled])", has_text="Run all four").wait_for()
         page.get_by_text("All four official test cases pass").wait_for()
         shot("09-trust-challenge")
 
