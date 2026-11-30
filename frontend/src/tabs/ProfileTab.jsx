@@ -37,6 +37,8 @@ export default function ProfileTab({ profile, onProfile, refresh, toast, go }) {
   const [errors, setErrors] = useState([])
   const [editing, setEditing] = useState(false)
   const fileRef = useRef(null)
+  const [demoOnly, setDemoOnly] = useState(false)
+  useEffect(() => { api.config().then((c) => setDemoOnly(c.demo_only)).catch(() => {}) }, [])
 
   const start = async (load, label) => {
     setBusy(label)
@@ -69,15 +71,17 @@ export default function ProfileTab({ profile, onProfile, refresh, toast, go }) {
         <div className="card stack">
           <input ref={fileRef} type="file" accept="application/pdf" className="sr-only" id="cv-file"
             onChange={(e) => e.target.files[0] && start(() => api.uploadCv(e.target.files[0]), 'Reading your CV…')} />
-          <button className="btn primary lg block" disabled={!!busy} onClick={() => fileRef.current.click()}>
-            <FileUp size={18} aria-hidden="true" /> Upload your CV (PDF)
-          </button>
-          <button className="btn lg block" disabled={!!busy} onClick={() => start(api.demoProfile, 'Loading the demo CV…')}>
+          {!demoOnly && (
+            <button className="btn primary lg block" disabled={!!busy} onClick={() => fileRef.current.click()}>
+              <FileUp size={18} aria-hidden="true" /> Upload your CV (PDF)
+            </button>
+          )}
+          <button className={`btn lg block ${demoOnly ? 'primary' : ''}`} disabled={!!busy} onClick={() => start(api.demoProfile, 'Loading the demo CV…')}>
             <UserRound size={18} aria-hidden="true" /> Try the demo student
           </button>
           {busy && <Spinner label={busy} />}
           <Notice tone="bad" items={errors} />
-          <p className="small muted" style={{ textAlign: 'center' }}>Demo data only. The demo CV belongs to a fictional student, Ananya Rao.</p>
+          <p className="small muted" style={{ textAlign: 'center' }}>{demoOnly ? 'Public demo: CV upload is off. ' : ''}Demo data only. The demo CV belongs to a fictional student, Ananya Rao.</p>
         </div>
       </section>
     )

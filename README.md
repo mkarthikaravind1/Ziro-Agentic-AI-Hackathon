@@ -2,12 +2,22 @@
 
 **An internship agent that shows its evidence, asks before it acts, and proves what happened.**
 
-Ziro Agentic AI Hackathon 2026 · Track: Education & Career AI · Solo entry by Karthik
+A portfolio project by Karthik, started for the Ziro Agentic AI Hackathon 2026 (Education & Career AI).
+[Case study](docs/CASE_STUDY.md) · [Evidence](EVIDENCE.md) · [Deploy guide](docs/DEPLOY.md)
 
-> **TL;DR for reviewers**
+<p>
+  <img src="docs/screenshots/03-matches.png" width="24%" alt="Matches: duplicate postings merged and the agent asking about a missing skill">
+  <img src="docs/screenshots/06-asks-not-guesses.png" width="24%" alt="The agent asking a work-authorisation question instead of guessing">
+  <img src="docs/screenshots/07-results.png" width="24%" alt="Results: applied, waiting, needs attention and skipped">
+  <img src="docs/screenshots/08-trace-timeout.png" width="24%" alt="Trace: submit timeout, history check, reconciliation and receipt verification">
+</p>
+
+<img src="docs/screenshots/11-desktop-results-dark.png" width="100%" alt="Desktop view in dark theme with verified receipts">
+
+> **At a glance**
 > - ProofApply takes a student's CV, finds internships on two job boards, merges duplicate postings, writes cover notes that cannot claim skills the CV doesn't show, submits **only what the student approved**, and then **independently verifies** each application with the board's receipt.
 > - All four official test cases pass from a real, repeatable run: batch `TRUST-0B731394E2`, see [the test table](#official-test-cases-tc1tc4) and [EVIDENCE.md](EVIDENCE.md).
-> - 54 automated tests pass (44 agent, 10 mock board): [evidence/tests/](evidence/tests).
+> - 55 automated tests pass (45 agent, 10 mock board): [evidence/tests/](evidence/tests).
 > - Everything ran against our own **mock job boards** with a **synthetic student**. No real internship was applied to and no real person's data was used.
 
 ---
@@ -19,14 +29,13 @@ Ziro Agentic AI Hackathon 2026 · Track: Education & Career AI · Solo entry by 
 3. [What ProofApply does](#what-proofapply-does)
 4. [Official test cases TC1–TC4](#official-test-cases-tc1tc4)
 5. [Requirements traceability](#requirements-traceability)
-6. [How we meet the judging criteria](#how-we-meet-the-judging-criteria)
-7. [Architecture](#architecture)
-8. [TC4 in detail: timeout without double-applying](#tc4-in-detail-timeout-without-double-applying)
-9. [The Truth Firewall](#the-truth-firewall)
-10. [Safety rules](#safety-rules)
-11. [Limitations, stated plainly](#limitations-stated-plainly)
-12. [Run it locally](#run-it-locally)
-13. [Repository map](#repository-map)
+6. [Architecture](#architecture)
+7. [TC4 in detail: timeout without double-applying](#tc4-in-detail-timeout-without-double-applying)
+8. [The Truth Firewall](#the-truth-firewall)
+9. [Safety rules](#safety-rules)
+10. [Limitations, stated plainly](#limitations-stated-plainly)
+11. [Run it locally](#run-it-locally)
+12. [Repository map](#repository-map)
 
 ---
 
@@ -107,17 +116,6 @@ Every requirement in the organisers' brief, where it's implemented, and how it's
 | Report Applied / Awaiting approval / Skipped with reasons and receipt IDs, **each traceable to its input record** | `report.report()` + `report.trace()` ([report.py](backend/runner/report.py)); trace = posting provenance → decision → draft → approval hash → action log → verification → event timeline | `test_report_buckets_and_traceability`; [TC*_trace.json](evidence/TRUST-0B731394E2) |
 | Never bypass OTP/CAPTCHA | OTP posting b-203 becomes `action_required` for the student; the inbox API hides codes from the agent | `test_otp_step_waits_for_the_student` |
 | Weekly cap | Counted from approved and in-flight actions, enforced at approve and execute ([cap.py](backend/runner/cap.py)) | `test_weekly_cap_and_profile_change` |
-
-## How we meet the judging criteria
-
-| Criterion | What to look at |
-|---|---|
-| **Agentic capability (25)** | A multi-step loop that plans, acts and checks its own outcome: retrieve → decide (with "uncertain") → ask the human → act once → detect timeout → reconcile from history → verify independently. It knows when *not* to act: blocked questions, OTP hand-off, no blind retry, no padding to 15. |
-| **Problem fit (20)** | Built for Indian tier-2/3 students: ₹ stipends, Indian cities with aliases (Bangalore/Bengaluru), the mandatory-internship cycle, scam-wary users. It covers the brief's six steps, with every requirement in the table above. |
-| **Technical (20)** | FastAPI + SQLite with per-field provenance, a UNIQUE idempotency key claimed before the network call, an optimistic lock, a SHA-256 approval lock, strict JSON-schema LLM output with Pydantic validation, cache and retry-after handling, and deterministic fallbacks. 54 tests. |
-| **Innovation (15)** | The **Truth Firewall**: deterministic skill and number checks plus a second-model claim check that can only *remove* text. The **approval fingerprint**. **Independent receipt verification**. The per-application **Flight Recorder trace**. The **Trust Challenge** that proves the test cases on demand. |
-| **UX (10)** | Mobile-first React app; Light/Dark/Auto theme; tap any highlighted skill in a cover note to see its CV line; one-tap answers to questions; "Approve and send"; receipts shown as stamped tickets; text and background colours pass WCAG AA contrast in both themes. |
-| **Presentation (10)** | This README, [EVIDENCE.md](EVIDENCE.md), exported JSON traces and Markdown tables. |
 
 ## Architecture
 
@@ -214,10 +212,12 @@ We describe this as a **bounded validator**, not a proof of truth. The skill and
 - **OTP and CAPTCHA are never bypassed.** The OTP posting becomes a "Your action needed" step, and the agent-facing inbox API hides codes.
 - **Synthetic data only.** The demo student "Ananya Rao" and the college are fictional; emails use `example.com`. The test runs create their own synthetic students.
 - **No real job sites.** The agent's only target is the mock board configured in `BOARD_BASE_URL`. No real internship was applied to while building this.
+- **Public demos run with `DEMO_ONLY=1`:** CV upload is off and identity fields stay synthetic.
 - **Secrets** (the Groq key) stay in `backend/.env`, which git ignores.
 
 ## Limitations, stated plainly
 
+- **The claim check can miss things.** One later draft described a finished project as "currently working on" and passed.
 - **Mock boards, not real ones.** The organisers didn't provide a job board, so we built two (`mock-board/`) that reproduce the required behaviours: cross-posting, a work-authorisation question, a slow confirmation, OTP, a closed posting and low-fit roles. Real portals would need their own parsers and permission to automate.
 - **The mock data has 13 unique roles**, so we can't demonstrate 15 *relevant* applications in one week. The agent deliberately stops at the 7 that fit rather than lowering the bar.
 - **The skill vocabulary is finite** (about 50 tech skills plus each job's own listed skills). A skill outside it isn't spotted, and the claim check is LLM-based, so it is strong but not a guarantee.
@@ -244,11 +244,17 @@ BOARD_BASE_URL=http://127.0.0.1:8001 .venv/Scripts/uvicorn runner.main:app --por
 # 3. Web app (port 5173; proxies /api to 8000)
 cd frontend && npm install && npm run dev
 
+# Or as containers, the way it deploys
+docker build -t proofapply-board ./mock-board
+docker build -t proofapply .
+
 # Tests and evidence
-cd backend && .venv/Scripts/python -m pytest -q        # 44 tests
+cd backend && .venv/Scripts/python -m pytest -q        # 45 tests
 cd mock-board && .venv/Scripts/python -m pytest -q     # 10 tests
 cd backend && .venv/Scripts/python scripts/export_evidence.py   # writes evidence/<batch>/
 ```
+
+The mock postings' dates are relative to today, so the demo does not expire. The evidence batch above was recorded on 19 Oct 2026.
 
 (On macOS/Linux use `.venv/bin/` instead of `.venv/Scripts/`.)
 
@@ -260,11 +266,13 @@ backend/runner/      The agent
   sources/           Board parsers (listing per board, shared detail parser with JSON-LD/HTML cross-check)
   ingest.py dedupe.py profile.py skills.py matcher.py writer.py llm.py
   approvals.py executor.py verifier.py cap.py report.py trust.py main.py schema.sql
-backend/tests/       44 tests (retrieval, matching, firewall, approvals, executor, verifier, report, Trust Challenge)
-backend/scripts/     export_evidence.py, export_firewall_examples.py
+backend/tests/       45 tests (retrieval, matching, firewall, approvals, executor, verifier, report, Trust Challenge)
+backend/scripts/     export_evidence.py, export_firewall_examples.py, capture_screenshots.py
 frontend/            React + Vite app (Profile, Matches, Approve, Results, Trust)
 evidence/            Exported test runs, traces, firewall examples, test logs
-EVIDENCE.md          Judge-facing evidence write-up
+EVIDENCE.md          Evidence write-up
+docs/                Case study, deploy guide, screenshots
+Dockerfile           Agent + web app image (render.yaml deploys it with the mock board)
 ```
 
 **LLM usage:** Groq `openai/gpt-oss-20b` drafts cover notes and suggests possible skill matches; `openai/gpt-oss-120b` audits claims. Matching rules, dedupe, approval, execution and verification are deterministic code.

@@ -132,3 +132,18 @@ def test_api_flow(board, runner_db):
     assert note["firewall"]["final"]["passed"]
     assert refused.status_code == 409
     assert uploaded.status_code == 200 and not_pdf.status_code == 422
+
+
+def test_demo_only_mode_keeps_real_personal_data_out(runner_db, monkeypatch):
+    monkeypatch.setenv("DEMO_ONLY", "1")
+    with TestClient(app) as api:
+        assert api.get("/api/config").json() == {"demo_only": True}
+        with open(profile.FIXTURES / "demo_cv.pdf", "rb") as fh:
+            upload = api.post("/api/profiles", files={"cv": ("cv.pdf", fh, "application/pdf")})
+        draft = api.post("/api/profiles/demo").json()
+        confirmed = api.post(f"/api/profiles/{draft['profile_id']}/confirm", json={
+            **profile.DEMO_PREFERENCES, "name": "Real Person", "email": "real.person@gmail.com"}).json()
+    assert upload.status_code == 403
+    assert confirmed["data"]["name"] == "Ananya Rao"
+    assert confirmed["data"]["email"] == "ananya.rao.demo@example.com"
+

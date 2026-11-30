@@ -89,7 +89,7 @@ In these live drafts the model kept to the CV's skills and numbers, so the remov
 
 ## 3. Automated tests
 
-**44 agent tests and 10 mock-board tests pass.** Full logs: [evidence/tests/backend_pytest.txt](evidence/tests/backend_pytest.txt), [evidence/tests/mock_board_pytest.txt](evidence/tests/mock_board_pytest.txt).
+**45 agent tests and 10 mock-board tests pass.** Full logs: [evidence/tests/backend_pytest.txt](evidence/tests/backend_pytest.txt), [evidence/tests/mock_board_pytest.txt](evidence/tests/mock_board_pytest.txt).
 
 | File | Tests |
 |---|---|
@@ -98,7 +98,7 @@ In these live drafts the model kept to the CV's skills and numbers, so the remov
 | `backend/tests/test_retrieve.py` | `test_tc2_cross_posted_role_becomes_one_job`, `test_every_extracted_value_has_provenance`, `test_screening_question_is_captured_from_form`, `test_closed_posting_is_marked_not_open`, `test_rerun_keeps_stable_ids`, `test_jsonld_and_page_disagreeing_is_a_conflict`, `test_missing_identity_field_is_not_merged`, `test_dedupe_rules`, `test_api_retrieve_and_jobs` |
 | `backend/tests/test_trust.py` | `test_all_four_official_cases_pass`, `test_runs_are_isolated_from_each_other`, `test_failure_is_reported_not_hidden`, `test_api_and_markdown` |
 | `backend/tests/test_verify_report.py` | `test_tc1_two_submissions_verified_with_distinct_receipts`, `test_tc4_reconciled_application_is_verified_from_board_not_screen`, `test_receipt_for_another_job_fails_verification`, `test_missing_confirmation_stays_pending_and_visible`, `test_only_submitted_actions_are_verified`, `test_report_buckets_and_traceability`, `test_api_verify_report_trace` |
-| `backend/tests/test_writer.py` | `test_template_note_when_llm_unavailable`, `test_firewall_removes_invented_skill`, `test_numbers_fact_ids_and_unbacked_claims_are_removed`, `test_firewall_falls_back_when_too_little_survives`, `test_no_note_for_unmatched_job`, `test_api_flow` |
+| `backend/tests/test_writer.py` | `test_template_note_when_llm_unavailable`, `test_firewall_removes_invented_skill`, `test_numbers_fact_ids_and_unbacked_claims_are_removed`, `test_firewall_falls_back_when_too_little_survives`, `test_no_note_for_unmatched_job`, `test_api_flow`, `test_demo_only_mode_keeps_real_personal_data_out` |
 | `mock-board/tests/test_board.py` | `test_boards_list_all_postings`, `test_detail_has_jsonld_and_form`, `test_tc1_two_applications_get_distinct_receipts`, `test_tc2_same_role_cross_posted`, `test_tc3_work_auth_question_required`, `test_tc4_slow_job_is_recorded_in_history`, `test_otp_job_needs_student_code`, `test_closed_posting_rejects`, `test_missing_core_fields_not_recorded`, `test_reset` |
 
 ## 4. Live app run (UI)

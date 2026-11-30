@@ -1,6 +1,9 @@
 import json
 from datetime import date
 
+# Posting dates are written relative to this day and moved forward to today, so the demo never expires.
+SEEDED_ON = date(2026, 10, 18)
+
 BOARDS = {
     "a": {"key": "a", "name": "InternHub", "path": "/board-a", "detail": "jobs", "action": "apply"},
     "b": {"key": "b", "name": "CampusCareers", "path": "/board-b", "detail": "postings", "action": "submit"},
@@ -20,6 +23,8 @@ def _job(**kw):
     kw.setdefault("questions", [])
     kw.setdefault("slow_submit", False)
     kw.setdefault("otp_required", False)
+    for key in ("posted_on", "apply_by"):
+        kw[key] += date.today() - SEEDED_ON
     return kw
 
 

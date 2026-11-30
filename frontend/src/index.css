@@ -329,7 +329,7 @@ textarea { min-height: 200px; line-height: 1.6; resize: vertical; }
   font-size: 14.5px; line-height: 1.7; border: 1px solid var(--line);
 }
 .note mark {
-  background: var(--brand-soft); color: var(--brand-strong); border-radius: 6px; padding: 1px 4px;
+  background: var(--brand-soft); color: var(--brand-strong); border-radius: 4px; padding: 1px 0;
   cursor: pointer; font-weight: 600; transition: background-color 0.15s;
 }
 .note mark:hover { background: var(--brand-tint); }
@@ -458,3 +458,5 @@ details[open] > summary::before { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+.notice strong { display: block; }
+.card-head > .btn { white-space: nowrap; flex-shrink: 0; }

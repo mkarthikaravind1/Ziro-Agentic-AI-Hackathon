@@ -27,6 +27,7 @@ const post = (path, body) => request('POST', path, body)
 const q = (params) => '?' + new URLSearchParams(Object.entries(params).filter(([, v]) => v != null)).toString()
 
 export const api = {
+  config: () => get('/config'),
   retrieve: () => post('/retrieve'),
   jobs: () => get('/jobs').then((r) => r.jobs),
 

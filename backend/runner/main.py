@@ -1,9 +1,12 @@
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import httpx
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, PlainTextResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 load_dotenv()
@@ -47,6 +50,11 @@ def get_board_client():
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+
+@app.get("/api/config")
+def api_config():
+    return {"demo_only": get_settings().demo_only}
 
 
 @app.post("/api/retrieve")
@@ -96,6 +104,8 @@ def api_profile_demo():
 
 @app.post("/api/profiles")
 async def api_profile_upload(cv: UploadFile = File(...)):
+    if get_settings().demo_only:
+        raise HTTPException(403, "This public demo only works with the synthetic demo student. CV upload is off.")
     data = await cv.read()
     if not data.startswith(b"%PDF"):
         raise Invalid(["Upload the CV as a PDF file"])
@@ -109,7 +119,12 @@ def api_profile(profile_id: str):
 
 @app.post("/api/profiles/{profile_id}/confirm")
 def api_profile_confirm(profile_id: str, body: ProfileConfirm):
-    return profiles.public(profiles.confirm(profile_id, body.model_dump(exclude_none=True)))
+    changes = body.model_dump(exclude_none=True)
+    if get_settings().demo_only:
+        for key in ("name", "email", "phone", "cv_url"):
+            changes.pop(key, None)
+        changes.setdefault("cv_url", profiles.DEMO_PREFERENCES["cv_url"])
+    return profiles.public(profiles.confirm(profile_id, changes))
 
 
 # ---- Matching and questions ----
@@ -276,3 +291,10 @@ def api_trust_latest():
 @app.get("/api/trust/summary.md", response_class=PlainTextResponse)
 def api_trust_markdown():
     return trust.markdown([t["result"] for t in trust.latest()["tests"] if t["result"]])
+
+
+# ---- Web app (built frontend), mounted last so /api and /health take precedence ----
+
+_frontend = Path(os.getenv("FRONTEND_DIST", Path(__file__).resolve().parents[2] / "frontend" / "dist"))
+if _frontend.is_dir():
+    app.mount("/", StaticFiles(directory=_frontend, html=True), name="frontend")

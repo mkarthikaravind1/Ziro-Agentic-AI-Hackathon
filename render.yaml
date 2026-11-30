@@ -1,0 +1,31 @@
+# Render Blueprint: two free web services built from this repository.
+services:
+  - type: web
+    name: proofapply-board
+    runtime: docker
+    plan: free
+    dockerfilePath: ./mock-board/Dockerfile
+    dockerContext: ./mock-board
+    healthCheckPath: /health
+    envVars:
+      - key: SLOW_SUBMIT_SECONDS
+        value: "30"
+      - key: MOCK_BOARD_ADMIN_TOKEN
+        generateValue: true
+
+  - type: web
+    name: proofapply
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: BOARD_BASE_URL      # public URL of proofapply-board
+        sync: false
+      - key: GROQ_API_KEY        # entered in the Render dashboard, never committed
+        sync: false
+      - key: DEMO_ONLY
+        value: "1"
+      - key: HTTP_TIMEOUT_SECONDS  # long enough for the board to wake from sleep
+        value: "90"
